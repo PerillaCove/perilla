@@ -1,0 +1,111 @@
+.writing-connection-card {
+  display: block;
+  width: 100%;
+  margin-block: 1rem;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  text-align: left;
+  text-decoration: none;
+  --island-card-title-size: clamp(1.25rem, 3vw, 2rem);
+}
+
+.island-card-content {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  isolation: isolate;
+  min-width: 0;
+  height: 100%;
+  overflow: hidden;
+  border-radius: inherit;
+  background: var(--nl-hover);
+  color: var(--nl-ink);
+}
+
+/* The image sets a minimum proportion; the title can grow the whole card. */
+.island-card-content::before {
+  content: "";
+  grid-area: 1 / 1;
+  align-self: start;
+  width: 100%;
+  aspect-ratio: var(--island-card-ratio, 16 / 9);
+  pointer-events: none;
+}
+
+.island-card-image {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 18%;
+  color: var(--nl-ink-3);
+}
+
+.island-card-image img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.island-card-gate {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid
+    color-mix(in oklab, var(--nl-image-glass-rim) 40%, transparent);
+  border-radius: 50%;
+  background: color-mix(in oklab, var(--nl-bg-dark) 90%, transparent);
+  color: color-mix(in oklab, var(--nl-card-on-image) 85%, var(--nl-bg-dark));
+  box-shadow: 0 1px 4px var(--nl-image-glass-shadow);
+  font-size: 14px;
+}
+
+.island-card-title {
+  grid-area: 1 / 1;
+  align-self: end;
+  display: block;
+  min-width: 0;
+  padding: 40px var(--island-card-padding, 16px)
+    var(--island-card-bottom-padding, 12px);
+  font-family: var(--prose-font);
+  font-size: var(--island-card-title-size, 19px);
+  font-weight: var(--island-card-title-weight, 400);
+  line-height: 1.375;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+
+.island-card-content[data-has-image] .island-card-title {
+  color: var(--nl-card-on-image);
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    var(--nl-card-shade) 36px,
+    var(--nl-card-shade-deep)
+  );
+}
+
+/* Paint inside the image so the parent's clipped focus ring stays visible. */
+:focus-visible > .island-card-content::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  outline: 2px solid var(--nl-accent);
+  outline-offset: -2px;
+  pointer-events: none;
+}
+
+.island-card-image > .pc-loading-image {
+  position: absolute;
+  inset: 0;
+}

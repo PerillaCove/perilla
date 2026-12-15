@@ -1,0 +1,17 @@
+.reader-shell {
+  font-family: var(--ui-font);
+}
+.world-heading strong {
+  font-family: var(--prose-font);
+}
+
+/* Leave room for the text when all three columns share a laptop screen. */
+@media (min-width: 1024px) {
+  .writing-app .grid:has(> aside > .cursor-col-resize) {
+    --dock-width: min(var(--nl-connections-w), max(240px, 100vw - 888px));
+    grid-template-columns: minmax(0, 1fr) var(--dock-width);
+  }
+  .writing-app .reader-shell.grid:has(> #reader-connections) {
+    grid-template-columns: 248px minmax(0, 1fr) var(--dock-width);
+  }
+}

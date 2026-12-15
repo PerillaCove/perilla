@@ -1,0 +1,21 @@
+svg {
+  color-scheme: light dark;
+  --mermaid-mainBkg: light-dark(#f0f5f2, #283530);
+  --mermaid-primaryColor: var(--mermaid-mainBkg);
+  --mermaid-nodeBorder: light-dark(#a39994, #79777d);
+  --mermaid-lineColor: light-dark(#4d675f, #c2b4bb);
+  --mermaid-textColor: light-dark(#22382e, #eef4ef);
+  --mermaid-nodeTextColor: var(--mermaid-textColor);
+  --mermaid-primaryTextColor: var(--mermaid-textColor);
+  --mermaid-primaryBorderColor: var(--mermaid-nodeBorder);
+  --mermaid-titleColor: var(--mermaid-textColor);
+  --mermaid-pieLegendTextColor: var(--mermaid-textColor);
+  --mermaid-pieTitleTextColor: var(--mermaid-textColor);
+  --mermaid-pie1: #81b6a9;
+  --mermaid-pie2: #ac9acc;
+  --mermaid-pie3: #a8b49a;
+  --mermaid-pie4: #d5b783;
+  --mermaid-pieSectionTextColor: #28242b;
+  --mermaid-pieStrokeColor: var(--mermaid-nodeBorder);
+  --mermaid-pieOuterStrokeColor: var(--mermaid-nodeBorder);
+}

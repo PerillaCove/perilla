@@ -1,0 +1,24 @@
+.writing-outline-row {
+  display: block;
+  width: 100%;
+  border-left: 3px solid transparent;
+  padding: 0.5rem 0.625rem;
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  transition:
+    color 150ms,
+    background-color 150ms,
+    border-color 150ms;
+}
+
+.writing-outline-row[data-active],
+.writing-outline-row:enabled:hover,
+.writing-outline-row:focus-visible {
+  font-weight: 600;
+}
+
+.writing-outline-row:focus-visible {
+  outline: 2px solid var(--nl-connection-ink);
+  outline-offset: -2px;
+}
