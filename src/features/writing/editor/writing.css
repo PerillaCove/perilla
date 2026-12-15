@@ -1,0 +1,1406 @@
+/* Hangul's square glyphs need a smaller optical scale beside the prose font.
+   Keep this in font fallback so mixed text stays intact while editing. */
+@font-face {
+  font-family: "Writing Hangul";
+  src:
+    local("AppleSDGothicNeo-Regular"), local("Malgun Gothic"),
+    local("Noto Sans CJK KR"), local("Noto Sans KR"), local("NanumGothic");
+  size-adjust: 85%;
+  unicode-range:
+    U+1100-11FF, U+3130-318F, U+A960-A97F, U+AC00-D7AF, U+D7B0-D7FF, U+FFA0-FFDC;
+}
+
+:root {
+  --writing-title-size-mobile: 34px;
+  --writing-title-size-desktop: 42px;
+  --writing-title-line-height: 1.1;
+  --writing-title-letter-spacing: -0.025em;
+  --writing-title-weight: 500;
+}
+
+.writing,
+.writing-column,
+.writing-scroll,
+main:has(> article.writing) {
+  --writing-body-size: 18px;
+  --writing-body-line-height: 1.65;
+  --writing-title-size: var(--writing-title-size-mobile);
+  --writing-padding: 24px;
+  --writing-top: 25px;
+  --writing-measure: 680px;
+}
+
+@media (min-width: 640px) {
+  .writing,
+  .writing-column,
+  .writing-scroll,
+  main:has(> article.writing) {
+    --writing-body-size: 19px;
+    --writing-title-size: var(--writing-title-size-desktop);
+    --writing-padding: 40px;
+    --writing-top: 25px;
+  }
+}
+
+/* The static selector also reaches already-published page shells. */
+.writing-column,
+main:has(> article.writing) {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: calc(var(--writing-measure) + 2 * var(--writing-padding));
+  margin-inline: auto;
+  padding: var(--writing-top) var(--writing-padding) 96px;
+}
+
+/* Reset the full background so older published shells lose their corner wash. */
+.writing-scroll,
+main:has(> article.writing) {
+  background: var(--nl-bg);
+}
+
+.writing {
+  font-family: var(--prose-font), "Writing Hangul", serif;
+  font-size: var(--writing-body-size);
+  line-height: var(--writing-body-line-height);
+  color: var(--nl-ink);
+}
+
+/* Find paint is shared by the editor and reader without splitting text nodes. */
+::highlight(pc-find-match) {
+  background-color: var(--nl-accent-soft);
+  color: var(--nl-accent-ink);
+}
+
+::highlight(pc-find-active) {
+  background-color: var(--nl-accent);
+  color: var(--nl-on-accent);
+}
+
+.writing p {
+  margin: 0;
+  min-height: calc(1em * var(--writing-body-line-height));
+}
+
+.writing h1,
+.writing h2,
+.writing h3,
+.writing h4 {
+  font-family: var(--prose-font), "Writing Hangul", serif;
+  font-weight: var(--writing-title-weight);
+  color: var(--nl-ink);
+}
+
+.writing h1 {
+  margin: 2.25rem 0 0.75rem;
+  font-size: 28px;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+
+/*
+ * The writing's own name — the page's only h1, rendered from the title
+ * rather than from a body block. Matches the editor's title field so the
+ * writing looks the same on both sides of publishing. Body headings start
+ * at h2.
+ */
+.writing h1.writing-title,
+.writing-title-field {
+  font-family: var(--prose-font), "Writing Hangul", serif;
+  font-size: var(--writing-title-size);
+  font-weight: var(--writing-title-weight);
+  line-height: var(--writing-title-line-height);
+  letter-spacing: var(--writing-title-letter-spacing);
+}
+
+/* The hidden text sizes the same grid cell as the field, including after
+   font loading or column resizing, without measuring on each keystroke. */
+.writing-title-field {
+  display: grid;
+}
+
+/* Reserve only the controls' trailing space. The mirror and field wrap alike,
+   while the actions stay beside the last word without measuring keystrokes. */
+.writing-title-field,
+.writing h1.writing-title {
+  --title-audio-space: 0px;
+  --title-connection-space: 0px;
+  position: relative;
+  padding-right: calc(var(--title-audio-space) + var(--title-connection-space));
+}
+
+:is(.writing-title-field, .writing h1.writing-title):has(
+  .writing-audio-trigger-slot
+) {
+  --title-audio-space: 30px;
+}
+
+:is(.writing-title-field, .writing h1.writing-title):has(
+  .writing-connection-marker[data-connection-count]
+) {
+  --title-connection-space: 4rem;
+}
+
+.writing-title-field > * {
+  grid-area: 1 / 1;
+  min-width: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.writing-title-mirror {
+  pointer-events: none;
+}
+
+.writing-title-mirror > span[aria-hidden] {
+  visibility: hidden;
+}
+
+.writing-title-actions {
+  position: absolute;
+  z-index: 1;
+  white-space: nowrap;
+  pointer-events: auto;
+}
+
+.writing-title-field textarea {
+  align-self: stretch;
+}
+
+textarea[data-writing-title] {
+  font: inherit;
+  letter-spacing: inherit;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  resize: none;
+  overflow: hidden;
+}
+
+.writing h1.writing-title {
+  /* Retain spacing for published HTML that predates the opening wrapper. */
+  margin: 0 0 30px;
+}
+
+.writing-opening {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 30px;
+}
+
+.writing .writing-opening h1.writing-title,
+.writing .writing-opening > .writing-audio {
+  margin: 0;
+}
+
+.writing-editor-opening {
+  margin-bottom: 40px;
+}
+
+/* Save metadata uses the title/body interval without adding a second gap. */
+.writing-editor-status {
+  position: absolute;
+  top: 100%;
+  margin: 6px 0 0;
+  line-height: 18px;
+}
+
+/* Native anchors and shared scrolling leave one prose line of context. */
+.writing :is(h2, h3, h4, h5, h6) {
+  scroll-margin-top: calc(
+    32px + var(--writing-body-size) * var(--writing-body-line-height)
+  );
+}
+
+.writing h2 {
+  margin: 1.75rem 0 0.625rem;
+  font-size: 26px;
+  line-height: 1.375;
+  letter-spacing: -0.01em;
+}
+
+.writing h3 {
+  margin: 1.5rem 0 0.5rem;
+  font-size: 22px;
+  line-height: 1.375;
+}
+
+.writing h4 {
+  margin: 1.25rem 0 0.5rem;
+  font-size: 19px;
+}
+
+.writing h5,
+.writing h6 {
+  font-family: var(--ui-font);
+  font-weight: var(--writing-title-weight);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.writing h5 {
+  margin: 1.25rem 0 0.375rem;
+  font-size: 13px;
+  color: var(--nl-ink-2);
+}
+
+/* Keep the audio mounted for pause/resume while its title or heading owns the trigger. */
+.writing-audio[data-attached-audio]:not(
+    :has(.audio-player:not([data-compact]))
+  ) {
+  display: none;
+}
+
+.writing h6 {
+  margin: 1rem 0 0.375rem;
+  font-size: 12.5px;
+  color: var(--nl-ink-2);
+}
+
+/* The copy action stays out of the reader's text flow while connections
+ * remain inline. In the editor the non-editable absolute tail owns both
+ * actions so the caret still ends at the heading's words. */
+.writing-heading {
+  position: relative;
+}
+
+.writing-heading-copy-action,
+.writing-heading-editor-copy-action {
+  white-space: nowrap;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.writing-heading-copy-action {
+  position: absolute;
+}
+
+/* The editor's copy control follows the marker tail without joining its
+ * inline formatting context. */
+.writing-heading-editor-copy-action {
+  position: absolute;
+  top: 0;
+  left: 100%;
+}
+
+/* The .writing scope is load-bearing: the reader's form-control slice
+ * (.reader-shell :where(button, ...), src/reader/reader.css) ties a bare
+ * class on specificity and follows it in the bundle, which would hand the
+ * icon the heading's own font-size and color. */
+.writing .writing-heading-link-button {
+  display: inline-flex;
+  width: 22px;
+  height: 22px;
+  margin-left: 6px;
+  padding: 0;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--nl-ink-3);
+  font-size: 11px;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  vertical-align: 3px;
+  transition:
+    color 150ms,
+    background-color 150ms,
+    opacity 150ms;
+}
+
+.writing-heading:hover .writing-heading-link-button,
+.writing-heading-link-button:focus-visible,
+.writing-heading-link-button[data-copied] {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.writing-heading-link-button:hover {
+  background: var(--nl-hover);
+  color: var(--nl-ink);
+}
+
+.writing-heading-link-button[data-copied] {
+  background: var(--nl-accent-soft);
+  color: var(--nl-accent-ink);
+}
+
+.writing-heading-link-button:focus-visible {
+  outline: 2px solid var(--nl-accent);
+  outline-offset: 2px;
+}
+
+@media (hover: none) {
+  .writing .writing-heading-link-button {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+/* No underline: that line is the connection grammar's mark (below). The
+ * editor's preflight already strips the browser default; published pages
+ * run without preflight and need it said here, or an ordinary link wears
+ * a within-connection's costume. */
+.writing a {
+  color: var(--nl-accent-ink);
+  text-decoration: none;
+  transition: color 150ms;
+}
+
+.writing a:hover {
+  color: var(--nl-accent);
+}
+
+/*
+ * Resolved prose connections speak the graph's line language in editing,
+ * preview, and reading: an accent underline, solid within this
+ * writing and dashed when it crosses into another — the same solid/dashed
+ * grammar the graph's edges carry. The accent wash appears only under the
+ * pointer; at rest it belongs to highlights alone. Every visual property the
+ * retired chip recipe set is restated here rather than omitted, because
+ * already-published pages keep that recipe baked in and only an override
+ * outranks it. Heading occurrences do not wrap their words, so headings
+ * remain ordinary typography while their marker carries the relationship.
+ */
+.writing a[data-writing-link],
+.writing a[data-internal-reference] {
+  margin: 0;
+  padding: 0;
+}
+
+/* The same connection treatment serves navigation and illustrative text outside prose. */
+.writing a[data-writing-link],
+.writing a[data-internal-reference],
+:is(a, span).writing-connection-link,
+.writing-connection-highlight {
+  border-radius: 5px;
+}
+
+.writing a[data-writing-link],
+.writing a[data-internal-reference],
+:is(a, span).writing-connection-link {
+  color: var(--nl-connection-ink);
+  background: transparent;
+  text-decoration-line: underline;
+  text-decoration-style: solid;
+  text-decoration-color: var(--nl-connection);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition:
+    color 150ms,
+    background-color 150ms,
+    box-shadow 150ms;
+}
+
+.writing a[data-writing-link],
+.writing a[data-internal-reference][data-cross-reference],
+:is(a, span).writing-connection-link {
+  text-decoration-style: dashed;
+}
+
+.writing a[data-writing-link]:hover,
+.writing a[data-internal-reference]:hover,
+:is(a, span).writing-connection-link:hover,
+.writing-connection-highlight {
+  color: var(--nl-connection);
+  background-color: var(--nl-connection-soft);
+  box-shadow: 0 0 0 3px var(--nl-connection-soft);
+  filter: none;
+}
+
+.writing hr {
+  margin: 2rem 0;
+  border: none;
+  border-top: 1px solid var(--nl-line);
+}
+
+/*
+ * The navigation feedback, painted — the flash that says "this one" when a
+ * travel arrives. One home for every surface: in the editor Plate stamps
+ * and clears the attribute; on a published page the reader does both itself
+ * (flash-element.ts). Reduced motion keeps the wash, without the fade.
+ */
+[data-nav-highlight]:not(:is(h1, h2, h3, h4, h5, h6)),
+/* The same wash, on the link the pointer is resting on: it says which words
+   the floating bar's Edit and ✕ belong to. Editor only — `contenteditable`
+   is the honest marker, since the reader and published pages render the same
+   article markup without it, and a link there is only ever a link. */
+.writing[contenteditable="true"]
+  a:not([data-internal-reference], [data-writing-link]):hover {
+  border-radius: 4px;
+  background-color: var(--nl-accent-soft);
+  box-shadow: 0 0 0 3px var(--nl-accent-soft);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes nl-nav-flash {
+    from {
+      background-color: var(--nl-accent-soft);
+      box-shadow: 0 0 0 3px var(--nl-accent-soft);
+    }
+    to {
+      background-color: transparent;
+      box-shadow: 0 0 0 3px transparent;
+    }
+  }
+
+  [data-nav-highlight]:not(:is(h1, h2, h3, h4, h5, h6)) {
+    animation: nl-nav-flash var(--plate-nav-feedback-duration, 1400ms) ease-out
+      forwards;
+  }
+}
+
+/* Outline state and heading arrival share one navigation treatment. */
+.writing-outline-row[data-active],
+.writing-outline-row:enabled:hover,
+.writing-outline-row:focus-visible,
+.writing :is(h1, h2, h3, h4, h5, h6)[data-nav-highlight] {
+  border-left-color: var(--nl-connection-ink);
+  border-radius: 0;
+  background-color: var(--nl-connection-soft);
+  color: var(--nl-connection-ink);
+}
+
+/* Paint into the gutter so a temporary flash never moves or rewraps words. */
+.writing :is(h1, h2, h3, h4, h5, h6)[data-nav-highlight] {
+  box-shadow:
+    -10px 0 0 var(--nl-connection-soft),
+    -13px 0 0 var(--nl-connection-ink);
+}
+
+/* Connect in the selection toolbar. */
+.nl-connect-button {
+  background-color: var(--nl-connection-soft);
+  color: var(--nl-connection-ink);
+}
+
+.nl-connect-button:hover {
+  filter: brightness(0.98);
+}
+
+/*
+ * The connected-place marker: "⟂ n" after a title or heading that
+ * connections touch — a real button, that place's own door into its
+ * connections. The count is stamped live from the whole neighborhood onto
+ * the button itself. It stays hidden without one: the pre-JS static page,
+ * which stamps nothing, shows nothing. Keying on the button's own attribute
+ * (never the heading's) also keeps the retired pseudo-element recipe baked into
+ * already-published pages from ever matching again.
+ */
+.writing-connection-marker {
+  display: none;
+}
+
+.writing-connection-marker[data-connection-count] {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 10px;
+  padding: 2px 9px;
+  border: 0;
+  border-radius: 9999px;
+  background: var(--nl-connection-soft);
+  color: var(--nl-connection-ink);
+  font-family: var(--ui-font);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.4;
+  vertical-align: 3px;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: filter 150ms;
+}
+
+.writing-connection-marker[data-connection-count]::after {
+  content: "⟂ " attr(data-connection-count);
+}
+
+/* Containment keeps the pill's smaller text from defining this baseline. */
+.writing-connection-slot {
+  display: none;
+}
+
+.writing-connection-slot:has([data-connection-count]) {
+  display: inline-flex;
+  align-items: center;
+  contain: layout;
+  height: 24px;
+  vertical-align: calc(0.5cap - 12px);
+}
+
+.writing-connection-marker[data-connection-count]:hover {
+  filter: brightness(0.98);
+}
+
+.writing-connection-marker:focus-visible {
+  outline: 2px solid var(--nl-connection);
+  outline-offset: 2px;
+}
+
+/*
+ * The lead image. It sits above the title and reads as the head of the
+ * page, so it runs edge to edge of the reading column and keeps a fixed
+ * 16/9 crop — the shape stays constant whatever the source image is.
+ */
+.writing-cover {
+  margin: 0 0 1.75rem;
+}
+
+.writing-cover img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid var(--nl-line-soft);
+}
+
+.writing-cover-frame {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 16 / 9;
+}
+
+/* A failed image has no reliable intrinsic size; the frame owns the crop. */
+.writing-cover-frame img {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  box-sizing: border-box;
+  height: 100%;
+}
+
+.writing-cover-frame > .pc-loading-image {
+  position: absolute;
+  inset: 0;
+}
+
+.writing-cover-frame .pc-image-placeholder {
+  padding: 1rem;
+  border: 1px solid var(--nl-line-soft);
+  border-radius: 10px;
+}
+
+.writing-cover figcaption {
+  font-family: var(--ui-font);
+  font-size: 0.85rem;
+  color: var(--nl-ink-3);
+  margin-top: 0.6rem;
+  text-align: center;
+}
+
+.writing-cover + h1,
+.writing-cover + * > h1 {
+  margin-top: 0;
+}
+
+/* Body images preserve their source ratio. Their authored width lives on the
+   figure; max-width keeps that choice inside a narrower reading measure.
+   Beside its siblings (.writing-cover, .writing-embed) so a reader deploy
+   reaches published figures without a republish sweep. */
+.writing-figure {
+  width: 100%;
+  max-width: 100%;
+  margin: 2rem auto;
+}
+
+/* Plate wraps sibling blocks for dragging; the reader uses direct siblings. */
+.writing :is(h1, h2, h3, h4, h5, h6) + .writing-figure,
+.writing-block:has(> :is(h1, h2, h3, h4, h5, h6))
+  + .writing-block
+  > .writing-figure {
+  margin-block-start: 0.75rem;
+}
+
+.writing-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  border: 1px solid var(--nl-line-soft);
+}
+
+.writing-figure figcaption {
+  font-family: var(--ui-font);
+  font-size: 0.85rem;
+  color: var(--nl-ink-3);
+  margin-top: 0.6rem;
+  text-align: center;
+}
+
+/* Every slide stays in the native scroller, including in static HTML. */
+.writing-carousel {
+  width: 100%;
+  margin: 2rem 0;
+}
+
+.writing-carousel-viewport {
+  position: relative;
+}
+
+.writing-carousel-track {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 0.75rem;
+  padding: 0.125rem 0.125rem 0.75rem;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scroll-padding-inline: 6%;
+  scroll-snap-type: x mandatory;
+  scrollbar-color: var(--nl-line) transparent;
+  scrollbar-width: thin;
+}
+
+.writing-carousel-track:focus-visible {
+  border-radius: 10px;
+  outline: 2px solid var(--nl-accent);
+  outline-offset: 3px;
+}
+
+.writing-carousel-slide {
+  flex: 0 0 min(88%, 36rem);
+  margin: 0;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+}
+
+.writing-carousel-slide > .pc-loading-image,
+.writing-carousel-slide img {
+  display: block;
+  width: auto;
+  max-height: min(70svh, 32rem);
+  margin-inline: auto;
+}
+
+.writing-carousel-slide img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+
+/* Published dimensions give the loading wrapper the image's aspect ratio. */
+.writing-carousel-slide [data-sized] img {
+  width: 100%;
+}
+
+.writing-carousel-slide figcaption {
+  min-height: 1.4em;
+  margin-top: 0.6rem;
+  color: var(--nl-ink-3);
+  font-family: var(--ui-font);
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.writing-carousel-button {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  transform: translateY(-50%);
+}
+
+.writing-carousel-button-previous {
+  left: 0.75rem;
+}
+
+.writing-carousel-button-next {
+  right: 0.75rem;
+}
+
+.writing-carousel-count {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 1.35rem;
+  z-index: 2;
+  padding: 0.1rem 0.45rem;
+  border: 1px solid var(--nl-line);
+  border-radius: 7px;
+  background: color-mix(in oklab, var(--nl-panel) 92%, transparent);
+  box-shadow: var(--nl-shadow);
+  color: var(--nl-ink-2);
+  font-family: var(--ui-font);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+@media (max-width: 639px) {
+  .writing-carousel-slide {
+    flex-basis: 92%;
+  }
+}
+
+/* Markers set explicitly: the editor and the reader both carry Tailwind's
+   preflight, which strips list-style — without this, lists made in the
+   editor (markdown "- " and "1. ") read as bare indented lines. */
+.writing ul,
+.writing ol {
+  margin: 0 0 1.25rem;
+  padding-left: 1.5rem;
+}
+
+.writing ul {
+  list-style: disc;
+}
+
+.writing ol {
+  list-style: decimal;
+}
+
+.writing li {
+  margin: 0 0 0.35rem;
+}
+
+.writing li > :is(ul, ol) {
+  margin: 0.35rem 0 0;
+}
+
+.writing sub,
+.writing sup {
+  font-size: 0.72em;
+  line-height: 0;
+}
+
+/*
+ * Mathematics (KaTeX). The block form owns its vertical rhythm here rather
+ * than through .katex-display's default margins, and scrolls horizontally
+ * on its own when a formula outgrows the reading column — the page never
+ * gains a sideways scroll. KaTeX's own stylesheet ships separately: see
+ * src/features/writing/equation-stylesheet.ts for who loads it and when.
+ */
+.writing-equation {
+  margin: 1.75rem 0;
+  overflow-x: auto;
+  padding-block: 0.25rem;
+}
+
+.writing-equation .katex-display {
+  margin: 0;
+}
+
+/* KaTeX's default 1.21em overstates both inline and display mathematics
+ * against the surrounding serif. Keep every equation just below its context's
+ * scale: prose math stays with prose, and heading math stays with its heading. */
+.writing .katex {
+  font-size: 0.95em;
+}
+
+/*
+ * The working: a block equation's fuller derivation, baked into the page
+ * behind a native <details> so it reads without JavaScript and crawlers
+ * see it. The concise equation leads; the derivation waits, collapsed.
+ * Enter-only motion: closing is instant (native), opening fades in.
+ */
+.writing-equation-group {
+  margin: 1.75rem 0;
+}
+
+.writing-equation-group .writing-equation {
+  margin: 0;
+}
+
+/* Contain the expensive math itself, so ordinary block margins still collapse.
+ * Editing keeps its native chunks and selection behavior. */
+:is(article.writing, .writing[contenteditable="false"])
+  :is(.writing-equation, .writing-equation-group):not(
+    .writing-equation-group .writing-equation
+  ) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 100px;
+}
+
+/* The derivation-steps mark: rows sharing an alignment spine, like aligned
+ * equations. Self-owned here rather than icons.css — the static page ships
+ * only this stylesheet, and the mark must render there. Same technique:
+ * currentColor through an SVG mask, sized by font-size. */
+.writing-derivation-mark {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  background-color: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6h10M9 12h11M9 18h6'/%3E%3C/svg%3E")
+    no-repeat center / contain;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6h10M9 12h11M9 18h6'/%3E%3C/svg%3E")
+    no-repeat center / contain;
+}
+
+/* The mark's gutter square is a <summary>, centered so it reads as the
+ * equation's own. Native disclosure semantics carry keyboard and state
+ * announcement; the reader's form-control reset never matches a summary. */
+.writing-equation-group .writing-equation-working-toggle {
+  display: flex;
+  width: 22px;
+  height: 22px;
+  align-items: center;
+  justify-content: center;
+  margin: 0.125rem auto 0;
+  border-radius: 7px;
+  font-size: 11px;
+  color: var(--nl-ink-3);
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+  -webkit-user-select: none;
+  transition:
+    background-color 150ms,
+    color 150ms;
+}
+
+.writing-equation-group
+  .writing-equation-working-toggle::-webkit-details-marker {
+  display: none;
+}
+
+.writing-equation-group .writing-equation-working-toggle:hover {
+  background: var(--nl-hover);
+  color: var(--nl-ink);
+}
+
+.writing-equation-group details[open] > .writing-equation-working-toggle {
+  background: var(--nl-accent-soft);
+  color: var(--nl-accent-ink);
+}
+
+.writing-equation-group .writing-equation-working-toggle:focus-visible {
+  outline: 2px solid var(--nl-accent);
+  outline-offset: 2px;
+}
+
+.writing-equation-working {
+  margin-top: 0.5rem;
+  overflow-x: auto;
+  padding-block: 0.25rem;
+}
+
+.writing-equation-working .katex-display {
+  margin: 0;
+}
+
+/* One quiet step below the equation it explains, as math sits below prose. */
+.writing-equation-working .katex {
+  font-size: 0.9em;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes nl-working-enter {
+    from {
+      opacity: 0;
+      transform: translateY(5px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  .writing-equation-working {
+    animation: nl-working-enter 0.18s ease-out;
+  }
+}
+
+.writing pre.writing-code {
+  margin: 1.5rem 0;
+  padding: 0.9rem 1rem;
+  overflow-x: auto;
+  border: 1px solid var(--nl-line-soft);
+  border-radius: 8px;
+  background: var(--nl-panel);
+}
+
+.writing pre.writing-code code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--nl-ink-2);
+  white-space: pre;
+}
+
+.writing-embed {
+  margin: 2rem 0;
+}
+
+/* Width and aspect ratio come from the node's intrinsic size (inline style). */
+.writing-embed :is(iframe, video) {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-inline: auto;
+  border: 1px solid var(--nl-line-soft);
+  border-radius: 8px;
+  background: black;
+}
+
+.writing-embed figcaption {
+  font-family: var(--ui-font);
+  font-size: 0.85rem;
+  color: var(--nl-ink-3);
+  margin-top: 0.6rem;
+  text-align: center;
+}
+
+/*
+ * ── The connections graph ──
+ * The graph owns its background in every housing: editor, reader, mobile fold
+ * and expanded dialog. The keyframes make nodes settle in and cross-note edges
+ * drift while a neighborhood is held.
+ */
+.nl-graph {
+  background:
+    radial-gradient(
+      100% 90% at 30% 40%,
+      color-mix(in oklab, var(--nl-connection) 2%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      120% 90% at 50% 40%,
+      color-mix(in oklab, var(--nl-connection) 1%, transparent),
+      transparent 70%
+    ),
+    var(--nl-bg);
+}
+
+/* Pills and compound nodes share one translucent material. Its stronger
+   token-mixed rim stays legible against both theme grounds; the fill lets the
+   graph wash and edges whisper through without the per-node compositing cost
+   of backdrop blur. Solid/dashed borders remain the graph's geometry. */
+.nl-graph-surface {
+  border-color: var(--nl-graph-line);
+  background-color: color-mix(
+    in oklab,
+    var(--nl-panel) 66%,
+    var(--nl-connection-soft) 26%
+  );
+}
+
+.nl-graph-surface-action:hover {
+  border-color: var(--nl-connection);
+  background-color: color-mix(
+    in oklab,
+    var(--nl-panel) 70%,
+    var(--nl-connection-soft)
+  );
+}
+
+.nl-graph-surface.nl-graph-surface-accent-soft {
+  border-color: var(--nl-graph-accent-soft-line);
+  color: var(--nl-graph-accent-soft-ink);
+  background-color: color-mix(
+    in oklab,
+    var(--nl-connection-soft) 82%,
+    transparent
+  );
+}
+
+.nl-graph-surface-action.nl-graph-surface-accent-soft:hover {
+  border-color: var(--nl-connection);
+  background-color: color-mix(
+    in oklab,
+    var(--nl-connection-soft) 88%,
+    var(--nl-panel)
+  );
+}
+
+/* The whole island keeps its deeper fill and a restrained top highlight. */
+.nl-graph-surface.nl-graph-surface-accent {
+  border-color: var(--nl-graph-accent-line);
+  background-color: var(--nl-graph-accent);
+  background-image: linear-gradient(
+    to bottom,
+    var(--nl-graph-island-sheen),
+    transparent 45%
+  );
+  box-shadow:
+    inset 0 1px 0 var(--nl-graph-island-sheen),
+    var(--nl-shadow);
+  color: var(--nl-graph-accent-ink);
+}
+
+.nl-graph-surface-action.nl-graph-surface-accent:hover {
+  border-color: var(--nl-graph-accent-line);
+  background-color: var(--nl-graph-accent);
+}
+
+.nl-graph-surface-danger {
+  border-color: var(--nl-danger);
+  background-color: color-mix(in oklab, var(--nl-danger-soft) 84%, transparent);
+}
+
+.nl-graph-surface-action.nl-graph-surface-danger:hover {
+  border-color: var(--nl-danger);
+  background-color: var(--nl-danger-soft);
+}
+
+.nl-graph-node,
+.nl-graph-camera-label {
+  /* The scene transform places the node, then this inverse cancels its raster
+     scaling. CSS zoom restores the intended visual size through layout, so
+     graph text is repainted sharply once the camera settles. */
+  zoom: var(--nl-graph-node-scale, 1);
+  transform: translate(-50%, -50%) scale(var(--nl-graph-node-inverse-scale, 1));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes nl-graph-node-enter {
+    from {
+      opacity: 0;
+      transform: translate(-50%, -50%)
+        scale(var(--nl-graph-node-inverse-scale, 1)) scale(0.85);
+    }
+    to {
+      opacity: 1;
+      transform: translate(-50%, -50%)
+        scale(var(--nl-graph-node-inverse-scale, 1)) scale(1);
+    }
+  }
+
+  .nl-graph-node {
+    /* backwards, not both: once settled, the animation must stop applying
+       so hover dimming (an opacity class) can take effect. */
+    animation: nl-graph-node-enter 0.28s cubic-bezier(0.2, 0.7, 0.3, 1)
+      backwards;
+  }
+
+  @keyframes nl-graph-dash {
+    to {
+      stroke-dashoffset: -18;
+    }
+  }
+
+  .nl-graph-edge[data-cross][data-active] {
+    animation: nl-graph-dash 1.4s linear infinite;
+  }
+}
+
+/* Editor-only object handles and drop targets. Wrappers preserve margin
+ * collapse, and disappear with the Slate element when a section is folded. */
+.writing-block {
+  position: relative;
+}
+
+.writing-block:has(> [data-section-hidden="true"]) {
+  display: none;
+}
+
+.writing-block[data-dragging] {
+  opacity: 0.4;
+}
+
+.writing-block-handle {
+  position: absolute;
+  right: 100%;
+  top: 0;
+  padding-right: 4px;
+  user-select: none;
+}
+
+.writing-block-handle button {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 28px;
+  border-radius: 7px;
+  color: var(--nl-ink-3);
+  cursor: grab;
+  opacity: 0;
+}
+
+.writing-block:hover > .writing-block-handle button,
+.writing-block-handle button:focus-visible {
+  opacity: 1;
+}
+
+.writing-block-handle button:hover {
+  background: var(--nl-hover);
+}
+
+.writing-block-handle button:focus-visible {
+  outline: 2px solid var(--nl-accent);
+}
+
+.writing-block-handle button:active {
+  cursor: grabbing;
+}
+
+.writing-block-drop-line {
+  position: absolute;
+  inset-inline: 0;
+  top: -2px;
+  height: 2px;
+  background: var(--nl-accent);
+  pointer-events: none;
+}
+
+.writing-block-drop-line[data-edge="bottom"] {
+  top: auto;
+  bottom: -2px;
+}
+
+@media (hover: none) {
+  .writing-block-handle button {
+    opacity: 1;
+  }
+}
+
+/* Authoring adds controls around the same media, without replacing its lifetime. */
+.media-visual-frame {
+  position: relative;
+  isolation: isolate;
+  border-radius: 8px;
+}
+.media-editing-toolbar {
+  position: absolute;
+  z-index: 20;
+  inset: 10px 10px auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+  pointer-events: none;
+}
+.media-editing-toolbar > * {
+  pointer-events: auto;
+}
+.nl-glass-button.media-overlay-action {
+  width: auto;
+  height: auto;
+  min-height: 30px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font:
+    12px/1.5 var(--ui-font),
+    sans-serif;
+}
+.nl-glass-button.media-overlay-action:disabled {
+  opacity: 0.4;
+}
+.media-overlay-details {
+  position: absolute;
+  z-index: 10;
+  inset: auto 0 0;
+  max-height: calc(100% - 54px);
+  overflow: auto;
+  padding: 36px 16px 14px;
+  border-radius: 0 0 8px 8px;
+  background: linear-gradient(
+    transparent,
+    var(--nl-card-shade) 36px,
+    var(--nl-card-shade-deep)
+  );
+  color: var(--nl-card-on-image);
+  scrollbar-width: thin;
+}
+.media-overlay-details:empty {
+  display: none;
+}
+.media-overlay-details .media-detail-field {
+  margin: 0;
+  max-width: none;
+  color: inherit;
+}
+.writing .media-overlay-details .media-text-input {
+  border-bottom-color: color-mix(in srgb, currentColor 45%, transparent);
+}
+.writing .media-overlay-details .media-text-input:focus {
+  border-bottom-color: currentColor;
+}
+.media-editing-controls + .media-editing-controls {
+  margin-top: 12px;
+}
+.media-caption {
+  margin-top: 0.6rem;
+  color: var(--nl-ink-3);
+  font-family: var(--ui-font);
+  font-size: 0.85rem;
+  text-align: center;
+}
+.media-caption-display {
+  max-width: 100%;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  cursor: text;
+  border-radius: 4px;
+}
+.writing .media-caption-display:hover {
+  color: var(--nl-ink-2);
+}
+.writing .media-caption-display:focus-visible,
+.writing .media-edit-surface:focus-visible {
+  outline: 1px solid var(--nl-ink-3);
+  outline-offset: 4px;
+}
+.media-edit-surface {
+  outline: none;
+}
+.media-edit-surface[data-selected]:not(:focus-within) {
+  outline: 1px solid var(--nl-line);
+  outline-offset: 4px;
+}
+.media-text-field {
+  display: grid;
+  gap: 4px;
+}
+.media-detail-field {
+  margin: 12px auto 0;
+  max-width: 32rem;
+  color: var(--nl-ink-3);
+  font:
+    12px/1.5 var(--ui-font),
+    sans-serif;
+}
+.writing .media-text-input {
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid var(--nl-line-soft);
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  line-height: inherit;
+  box-shadow: none;
+  outline: none;
+}
+.writing .media-text-input:focus {
+  border-bottom-color: var(--nl-ink-3);
+  box-shadow: none;
+  outline: none;
+}
+.media-caption input {
+  text-align: center;
+}
+.media-audio-name {
+  flex: 1;
+  margin: 0;
+  min-width: 0;
+  max-width: 100%;
+  color: var(--nl-ink);
+  font:
+    500 12px/1.4 var(--prose-font),
+    serif;
+  text-align: left;
+}
+.media-audio-name input {
+  text-align: left;
+}
+.media-audio-name .media-caption-display {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  text-align: left;
+}
+.media-audio-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.media-audio-actions button:hover {
+  color: var(--nl-ink);
+}
+.media-edit-trigger.nl-glass-arrow {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  z-index: 10;
+  width: 32px;
+  height: 32px;
+  opacity: 0;
+}
+.media-visual-frame:hover > .media-edit-trigger,
+.media-edit-trigger.nl-glass-arrow:focus-visible {
+  opacity: 1;
+}
+@media (hover: none) {
+  .media-edit-trigger.nl-glass-arrow {
+    opacity: 1;
+  }
+}
+
+.writing-table,
+.writing-diagram {
+  max-width: 100%;
+  overflow-x: auto;
+  margin-block: 1.35em;
+  scrollbar-color: var(--nl-line) transparent;
+}
+.writing-table table {
+  border-collapse: collapse;
+  min-width: 100%;
+  font-variant-numeric: tabular-nums;
+}
+.writing-table :is(th, td) {
+  border: 1px solid var(--nl-line);
+  min-width: 5.5em;
+  padding: 0.45em 0.8em;
+  text-align: start;
+  vertical-align: top;
+}
+.writing-table th {
+  background: var(--nl-hover);
+  color: var(--nl-ink);
+  font-weight: 600;
+}
+.writing .writing-table :is(th, td) p {
+  margin: 0;
+  min-height: 1.5em;
+}
+.writing-diagram img {
+  display: block;
+  margin-inline: auto;
+  max-width: none;
+}
+.writing-diagram[data-diagram-type="pie"] img {
+  max-width: 100%;
+  height: auto;
+}
+.writing-diagram-open {
+  display: block;
+  width: 100%;
+  text-align: start;
+}
+.writing-diagram-status {
+  color: var(--nl-ink-2);
+  font-size: 0.9em;
+  overflow-wrap: anywhere;
+}
+.writing-diagram-status pre {
+  white-space: pre-wrap;
+}
+.writing-structure-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-block: 0.35rem;
+}
+.writing-structure-actions button {
+  border-radius: 0.4rem;
+  padding: 0.35rem 0.55rem;
+  color: var(--nl-accent-ink);
+  font:
+    500 0.8rem/1.4 var(--ui-font),
+    sans-serif;
+}
+.writing-structure-actions button:hover {
+  background: var(--nl-hover);
+}
+.writing-source-field,
+.writing-diagram-editor textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0.6rem;
+  resize: vertical;
+  background: var(--nl-bg);
+  color: var(--nl-ink);
+  border: 1px solid var(--nl-line);
+  border-radius: 0.45rem;
+  font: 0.9rem/1.5 monospace;
+}

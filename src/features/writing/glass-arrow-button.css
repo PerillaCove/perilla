@@ -1,0 +1,45 @@
+:is(.nl-glass-arrow, .nl-glass-button) {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--nl-image-glass-rim);
+  border-radius: 50%;
+  background:
+    linear-gradient(145deg, var(--nl-image-glass-sheen), transparent 65%),
+    var(--nl-image-glass-fill);
+  color: var(--nl-card-on-image);
+  box-shadow:
+    inset 0 1px 0 var(--nl-image-glass-sheen),
+    0 2px 8px var(--nl-image-glass-shadow);
+  -webkit-backdrop-filter: blur(8px) saturate(1.3);
+  backdrop-filter: blur(8px) saturate(1.3);
+  cursor: pointer;
+}
+:is(.nl-glass-arrow, .nl-glass-button):hover:not(:disabled) {
+  background-color: var(--nl-image-glass-hover);
+}
+:is(.nl-glass-arrow, .nl-glass-button):disabled {
+  opacity: 0;
+  pointer-events: none;
+}
+:is(.nl-glass-arrow, .nl-glass-button):focus-visible {
+  outline: 2px solid var(--nl-card-on-image);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-transparency: reduce) {
+  :is(.nl-glass-arrow, .nl-glass-button) {
+    background: var(--nl-world-ink);
+    color: var(--nl-bg);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :is(.nl-glass-arrow, .nl-glass-button) {
+    transition:
+      background-color 150ms ease,
+      opacity 150ms ease;
+  }
+}

@@ -1,0 +1,73 @@
+:root,
+.writing-app {
+  color-scheme: light dark;
+  --ui-font: system-ui, sans-serif;
+  --prose-font: Georgia, "Iowan Old Style", "Times New Roman", serif;
+  --nl-bg-light: #fcfdfb;
+  --nl-bg-dark: #141b1a;
+  --nl-document-bg: light-dark(var(--nl-bg-light), var(--nl-bg-dark));
+  --nl-bg: var(--nl-document-bg);
+  --nl-panel: light-dark(white, #1d2725);
+  --nl-ink: light-dark(#1f2a26, #e8f0ec);
+  --nl-ink-2: light-dark(#485c55, #c5d3cd);
+  --nl-ink-3: light-dark(#607169, #a4b6ae);
+  --nl-world-ink: var(--nl-ink-2);
+  --nl-line: light-dark(#cfdad5, #40504a);
+  --nl-line-soft: light-dark(#e3eae5, #303f39);
+  --nl-hover: light-dark(#edf3ef, #293833);
+  --nl-accent: light-dark(#11634d, #92dac0);
+  --nl-accent-deep: light-dark(#124f40, #b7f0db);
+  --nl-accent-soft: light-dark(#e0f3eb, #223e34);
+  --nl-accent-ink: var(--nl-accent-deep);
+  --nl-on-accent: light-dark(white, #0e211b);
+  --nl-input-focus: var(--nl-accent);
+  --nl-connection: light-dark(#69459b, #ccaff2);
+  --nl-connection-deep: light-dark(#54317f, #dac4f3);
+  --nl-connection-ink: var(--nl-connection-deep);
+  --nl-connection-soft: light-dark(#f1ebfa, #382e46);
+  --nl-on-connection: light-dark(white, #21142e);
+  --nl-graph-line: color-mix(in oklab, var(--nl-ink-3) 28%, var(--nl-line));
+  --nl-graph-accent: var(--nl-connection);
+  --nl-graph-accent-line: var(--nl-connection-deep);
+  --nl-graph-accent-ink: var(--nl-on-connection);
+  --nl-graph-accent-soft-ink: var(--nl-connection-ink);
+  --nl-graph-accent-soft-line: color-mix(
+    in oklab,
+    var(--nl-connection) 50%,
+    var(--nl-line)
+  );
+  --nl-graph-island-sheen: transparent;
+  --nl-saved: light-dark(#368459, #85d9a3);
+  --nl-danger: light-dark(#a43221, #ffb9a8);
+  --nl-danger-soft: light-dark(#fdeae4, #45251f);
+  --nl-card-on-image: white;
+  --nl-image-glass-fill: #111b18a0;
+  --nl-image-glass-hover: #111b18d0;
+  --nl-image-glass-rim: #ffffff38;
+  --nl-image-glass-sheen: #ffffff14;
+  --nl-image-glass-shadow: #0002;
+  --nl-card-shade: #101814aa;
+  --nl-card-shade-deep: #101814ee;
+  --nl-shadow: 0 1px 4px #10242014;
+  --nl-shadow-float: 0 12px 32px #0b231c24;
+  font-family: var(--ui-font);
+  color: var(--nl-ink);
+  background: var(--nl-bg);
+}
+.writing-app[data-theme="light"] {
+  color-scheme: light;
+}
+.writing-app[data-theme="dark"] {
+  color-scheme: dark;
+}
+.writing-app ::selection {
+  background: var(--nl-accent-soft);
+}
+.nl-chrome,
+.nl-frost {
+  background: var(--nl-panel);
+  border-color: var(--nl-line-soft);
+}
+.nl-frost {
+  box-shadow: var(--nl-shadow-float);
+}

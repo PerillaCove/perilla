@@ -1,0 +1,91 @@
+/* A diagram image has its own document and cannot inherit the page's palette. */
+@import "./writing-tokens.css";
+
+svg.mermaid-flowchart {
+  background: transparent;
+  --flow-blend: color-mix(in oklab, var(--nl-connection), var(--nl-accent));
+  --mermaid-lineColor: color-mix(in oklab, var(--nl-ink-2) 64%, var(--nl-line));
+  --mermaid-sky-line: color-mix(
+    in oklab,
+    var(--nl-accent) 66%,
+    var(--nl-ink-3)
+  );
+  --mermaid-coral-line: color-mix(
+    in oklab,
+    var(--nl-connection) 65%,
+    var(--nl-ink-3)
+  );
+  --mermaid-sky-ink: var(--nl-accent-ink);
+  --mermaid-coral-ink: var(--nl-connection-ink);
+  --mermaid-clusterBkg: color-mix(in oklab, var(--nl-panel) 38%, transparent);
+  --mermaid-clusterBorder: var(--nl-line);
+  --mermaid-flowchartEdgeLabelBackground: var(--nl-bg);
+  --mermaid-flowchartEdgeLabelColor: var(--nl-ink-2);
+  --mermaid-strokeWidth: 1.15px;
+  --mermaid-dropShadow: none;
+}
+.coral-stop {
+  stop-color: var(--nl-connection);
+}
+.sky-stop {
+  stop-color: var(--nl-accent);
+}
+
+.node {
+  --surface: color-mix(in oklab, var(--nl-panel) 45%, transparent);
+  --rim: var(--nl-line);
+}
+.pc-entry {
+  --rim: url(#pc-spectrum);
+}
+.pc-decision {
+  --rim: color-mix(in oklab, var(--flow-blend) 64%, var(--nl-line));
+}
+.pc-coral {
+  --rim: var(--mermaid-coral-line);
+}
+.pc-sky {
+  --rim: var(--mermaid-sky-line);
+}
+.pc-blend {
+  --rim: var(--flow-blend);
+}
+.node
+  :is(rect, polygon, circle, ellipse, path)[fill][stroke]:not(
+    [fill="none"],
+    [fill="transparent"]
+  ) {
+  fill: var(--surface);
+  stroke: var(--rim);
+  stroke-width: 1px;
+}
+.pc-card rect {
+  rx: 12px;
+  ry: 12px;
+}
+.pc-decision rect {
+  stroke-dasharray: 2.4 2.4;
+}
+.node text,
+.node tspan {
+  fill: var(--nl-ink);
+}
+.node text {
+  font-weight: 460;
+  letter-spacing: -0.015em;
+}
+.pc-decision text {
+  font-weight: 500;
+}
+
+.edgeLabel rect {
+  fill: var(--nl-bg);
+  stroke-opacity: 0.38;
+  stroke-width: 1px;
+  rx: 20px;
+  ry: 20px;
+}
+.edgeLabel text {
+  font-size: 13px;
+  font-weight: 500;
+}

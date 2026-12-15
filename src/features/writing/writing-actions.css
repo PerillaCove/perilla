@@ -1,0 +1,8 @@
+.nl-primary-cta,
+.writing .nl-primary-cta {
+  background: var(--nl-accent);
+  color: var(--nl-on-accent);
+}
+.nl-primary-cta:hover:not(:disabled) {
+  background: var(--nl-accent-deep);
+}
