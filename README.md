@@ -1,6 +1,6 @@
 # Perilla 📝
 
-Perilla is a local writing app for connecting drafts, passages and headings into a coherent world.
+Perilla is a structure for writing and joining ideas across any and all domains.
 
 ## Local writing and shared rendering
 
