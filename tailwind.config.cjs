@@ -1,6 +1,6 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
-  content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx}"],
+  content: ["./index.html", "./core/**/*.{ts,tsx}", "./src/**/*.{js,ts,jsx,tsx}"],
   darkMode: "selector",
   theme: {
     extend: {
@@ -10,6 +10,7 @@ module.exports = {
       fontFamily: {
         "writing-ui": ["var(--ui-font)"],
         sans: ["var(--ui-font)"],
+        "writing-prose": ["var(--prose-font)"],
         serif: ["var(--prose-font)"],
       },
       colors: {

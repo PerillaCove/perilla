@@ -1,1 +1,1 @@
-export type { WritingTheme } from "./writing-theme-preference";
+export type { WritingTheme } from "@perilla/core/writing-theme-preference";

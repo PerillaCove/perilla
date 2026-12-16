@@ -1,4 +1,4 @@
-# Working on the writing system
+# Working on Perilla
 
 Read the [architecture](README.md) and [local workflow](CONTRIBUTING.md).
 Inspect Git status first and preserve unrelated edits. Read each file in full
@@ -7,8 +7,8 @@ requests. Commit, push or publish only on explicit instruction.
 
 Keep documents independent of the host. Keep branding, credentials, remote
 services, access policies and host-specific embeds out of the shared editor
-and article renderer. A local installation must work with its own storage.
-An export must include only selected writings and their referenced media.
+and article renderer. Perilla keeps writing and media local to the browser.
+Publishing, site export and hosted readers belong to separate applications.
 Fail visibly when an unsupported block would be lost.
 
 For a behavior change, first demonstrate the failure with a focused test.

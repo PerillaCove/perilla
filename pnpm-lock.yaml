@@ -24,6 +24,12 @@ importers:
       '@mermaid-js/diagram-flowchart':
         specifier: 13.0.0-beta.5
         version: 13.0.0-beta.5(@mermaid-js/core@13.0.0-beta.5)(@mermaid-js/shared@13.0.0-beta.2(@mermaid-js/core@13.0.0-beta.5))
+      '@perilla/core':
+        specifier: link:core
+        version: link:core
+      '@perilla/host':
+        specifier: link:src/features/writing
+        version: link:src/features/writing
       '@platejs/basic-nodes':
         specifier: 53.0.0
         version: 53.0.0(platejs@53.3.11(@types/react-dom@18.3.7(@types/react@18.3.33))(@types/react@18.3.33)(immer@10.2.0)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(scheduler@0.23.2)(use-sync-external-store@1.4.0(react@18.3.1)))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
@@ -54,9 +60,6 @@ importers:
       d3-dsv:
         specifier: ^3.0.1
         version: 3.0.2
-      fflate:
-        specifier: 0.8.3
-        version: 0.8.3
       katex:
         specifier: 0.18.2
         version: 0.18.2
@@ -1232,9 +1235,6 @@ packages:
     peerDependenciesMeta:
       picomatch:
         optional: true
-
-  fflate@0.8.3:
-    resolution: {integrity: sha512-tbZNuJrLwGUp3zshBtdy4W+ORxZuIh8a5ilyIEQDC5rY1f3U20JMry0Ll3WBzU58EZKsEuJFXhb5gwv8CsPvgA==}
 
   fill-range@7.1.1:
     resolution: {integrity: sha512-YsGpe3WHLK8ZYi4tWDg2Jy3ebRz2rXowDxnld4bkQB00cc/1Zw9AWnC0i9ztDJitivtQvaI9KaLyKrc+hBW0yg==}
@@ -2993,8 +2993,6 @@ snapshots:
   fdir@6.5.0(picomatch@4.0.7):
     optionalDependencies:
       picomatch: 4.0.7
-
-  fflate@0.8.3: {}
 
   fill-range@7.1.1:
     dependencies:

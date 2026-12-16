@@ -3,9 +3,9 @@ import type { WritingEditorServices } from "./features/writing/editor/editor-ser
 import {
   fileMediaType,
   isAcceptedMediaType,
-} from "./features/writing/editor/media-rules";
-import { checkDocument } from "./publication";
-import { extractPlainText } from "./features/writing/editor/writing-document";
+} from "@perilla/core/editor/media-rules";
+import { checkDocument } from "./draft-document";
+import { extractPlainText } from "@perilla/core/editor/writing-document";
 
 export function createDraft(
   title = "",
@@ -146,7 +146,7 @@ async function writeFile(id: string, file?: File) {
   });
 }
 
-export async function readFile(id: string): Promise<File> {
+async function readFile(id: string): Promise<File> {
   const db = await database;
   return new Promise((resolve, reject) => {
     const r = db.transaction("files").objectStore("files").get(id);
@@ -154,7 +154,7 @@ export async function readFile(id: string): Promise<File> {
       r.result
         ? resolve(r.result)
         : reject(
-            new Error("A media file is missing. Reattach it before exporting."),
+            new Error("A media file is missing. Reattach it to this draft."),
           );
     r.onerror = () => reject(r.error);
   });

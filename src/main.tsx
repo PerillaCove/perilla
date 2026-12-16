@@ -3,42 +3,30 @@ import { createRoot } from "react-dom/client";
 import {
   WritingEditor,
   type WritingEditorHandle,
-} from "./features/writing/editor/WritingEditor";
-import { buildWorkspaceNotes } from "./features/writing/editor/workspace-headings";
-import { extractIncomingConnections } from "./features/writing/editor/extract-connections";
+} from "@perilla/core/editor/WritingEditor";
+import { buildWorkspaceNotes } from "@perilla/core/editor/workspace-headings";
+import { extractIncomingConnections } from "@perilla/core/editor/extract-connections";
 import type {
   WritingArrival,
   WritingDestination,
-} from "./features/writing/writing-position";
-import type { WritingRecord } from "./contracts";
+} from "@perilla/core/writing-position";
+import type { PublicationRecord, WritingRecord } from "./contracts";
 import { localServices, readDrafts, addDraft, deleteDraft } from "./library";
 import "./style";
 
-import { WritingList } from "./features/writing/workspace/WritingList";
-import { WritingWorkspaceShell } from "./features/writing/workspace/WritingWorkspaceShell";
-import { buildWritingSearchEntries } from "./features/writing/editor/writing-search";
+import { WritingList } from "@perilla/core/workspace/WritingList";
+import { WritingWorkspaceShell } from "@perilla/core/workspace/WritingWorkspaceShell";
+import { buildWritingSearchEntries } from "@perilla/core/editor/writing-search";
 import { LABELS } from "./features/writing/user-facing-labels";
-import { useReaderTheme } from "./reader/reader-theme";
-import {
-  readPublications,
-  publish,
-  type Collection,
-  type Settings,
-} from "./publisher";
-import { computeHeadingAnchors } from "./features/writing/article-model";
-import { checkDocument } from "./publication";
-function Desk({
-  initial,
-  published,
-}: {
-  initial: WritingRecord[];
-  published: Collection;
-}) {
+import { useReaderTheme } from "@perilla/core/reader/reader-theme";
+
+const noPublications: PublicationRecord[] = [];
+
+function Desk({ initial }: { initial: WritingRecord[] }) {
   const [notes, setNotes] = useState(initial);
   const [current, setCurrent] = useState(initial[0]?.id);
   const [navOpen, setNavOpen] = useState(false);
   const { theme, toggleTheme } = useReaderTheme();
-  const [collection, setCollection] = useState(published);
   const entries = useMemo(
     () =>
       buildWritingSearchEntries(
@@ -48,23 +36,6 @@ function Desk({
         })),
       ),
     [notes],
-  );
-  const publications = useMemo(
-    () =>
-      collection.pages.map((page) => ({
-        noteId: page.id,
-        slug: page.slug,
-        title: page.title,
-        description: page.description,
-        status: "published",
-        canonicalUrl: new URL("/writing/" + page.slug + "/", location.origin)
-          .href,
-        headingAnchors: computeHeadingAnchors(
-          checkDocument(page.document),
-          page.title,
-        ),
-      })),
-    [collection],
   );
   const [arrival, setArrival] = useState<WritingArrival>();
   const [error, setError] = useState("");
@@ -140,12 +111,6 @@ function Desk({
       setNavOpen(false);
     });
   }
-  async function publishCurrent(settings: Settings | null) {
-    const note = saved.current.find((draft) => draft.id === current);
-    if (!note) throw new Error("This writing is missing.");
-    const next = await publish(collection, note, settings);
-    setCollection(next);
-  }
   return (
     <WritingWorkspaceShell
       className="h-dvh"
@@ -185,8 +150,7 @@ function Desk({
             note={record}
             initialValue={active.value}
             workspace={workspace}
-            publications={publications}
-            onPublish={publishCurrent}
+            publications={noPublications}
             arrival={arrival}
             resolveIncomingConnections={({ noteId, title, headings }) =>
               extractIncomingConnections(noteId, title, headings, workspace)
@@ -225,18 +189,12 @@ function Desk({
   );
 }
 const root = createRoot(document.getElementById("root")!);
-async function start() {
-  const published = await readPublications();
-  const match = location.pathname.match(/^\/writing\/([a-z0-9-]+)\/?$/);
-  if (match) {
-    const { preview } = await import("./export");
-    root.render(await preview(published.pages, match[1]));
-    return;
-  }
-  root.render(<Desk initial={await readDrafts()} published={published} />);
-}
-start().catch((error) =>
-  root.render(
-    <main role="alert">Unable to open the local library. {String(error)}</main>,
-  ),
-);
+readDrafts()
+  .then((initial) => root.render(<Desk initial={initial} />))
+  .catch((error) =>
+    root.render(
+      <main role="alert">
+        Unable to open the local library. {String(error)}
+      </main>,
+    ),
+  );

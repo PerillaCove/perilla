@@ -1,9 +1,5 @@
-/* The nl-* palette lives here so the app and the public reader share one
-   definition; see src/features/writing/writing-tokens.css. */
 @import "./features/writing/writing-tokens.css";
 @import "./features/writing/writing-actions.css";
-/* Self-owned icon set (replaces the FontAwesome kit); the reader imports
-   it too, so icons render identically on published pages. */
 @import "./icons.css";
 
 @tailwind base;
@@ -11,28 +7,25 @@
 @tailwind utilities;
 
 :root {
-  --writing-system-document-bg-color: var(--nl-document-bg);
-  --writing-system-document-bg-image: none;
-  background-color: var(--writing-system-document-bg-color);
+  --perilla-document-bg-color: var(--nl-document-bg);
+  --perilla-document-bg-image: none;
+  background-color: var(--perilla-document-bg-color);
 }
 
 html {
   min-height: 100%;
-  background-color: var(--writing-system-document-bg-color);
+  background-color: var(--perilla-document-bg-color);
 }
 
 body,
 #root {
   min-height: 100vh;
   min-height: 100dvh;
-  background-color: var(--writing-system-document-bg-color);
+  background-color: var(--perilla-document-bg-color);
 }
 
 /* A collapsed heading's section. The blocks are marked as the editor renders
-   them (use-collapsed-sections.ts) rather than styled by their components,
-   so folding costs the writing no DOM. Editor chrome, so it lives here
-   rather than in writing.css, which is reading typography inlined into every
-   published page.
+   them (use-collapsed-sections.ts), so folding costs the writing no DOM.
 
    Zero-height invisible boxes, the recipe Plate's own toggle plugin hides
    blocks with — deliberately not `display: none`. A hidden block is still

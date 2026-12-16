@@ -1,0 +1,31 @@
+{
+  "name": "@perilla/core",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "peerDependencies": {
+    "@mermaid-js/diagram-flowchart": "*",
+    "@platejs/basic-nodes": "*",
+    "@platejs/dnd": "*",
+    "@platejs/link": "*",
+    "@platejs/list-classic": "*",
+    "@platejs/math": "*",
+    "@platejs/table": "*",
+    "@sinclair/typebox": "*",
+    "@tanstack/react-virtual": "*",
+    "@perilla/host": "*",
+    "d3-dsv": "*",
+    "katex": "*",
+    "mermaid": "*",
+    "motion": "*",
+    "platejs": "*",
+    "react": "*",
+    "react-dnd": "*",
+    "react-dnd-html5-backend": "*",
+    "react-dom": "*",
+    "remark-gfm": "*",
+    "remark-math": "*",
+    "remark-parse": "*",
+    "unified": "*"
+  }
+}
