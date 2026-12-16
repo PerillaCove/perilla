@@ -1,6 +1,8 @@
 # Perilla 📝
 
-A thought you keep returning to is an island unto itself. Perilla is an open structure for writing and joining ideas across any and all domains.  Used by [PerillaCove](https://perillacove.com).
+Perilla is an open structure for writing and flowing ideas across any and all domains.
+
+A pure thought can become an island unto itself, far away from others, but still seamlessly linkable through the Perilla architecture. A single sentence, for instance, can be the bridge between a gastronomy island and a money one. Used by [PerillaCove](https://perillacove.com).
 
 ## Local writing and shared rendering
 
