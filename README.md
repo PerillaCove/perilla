@@ -1,6 +1,6 @@
 # Perilla 📝
 
-Perilla is a structure for writing and joining ideas across any and all domains.
+Perilla is a structure for writing and joining ideas across any and all domains. Used by [PerillaCove](https://perillacove.com).
 
 ## Local writing and shared rendering
 
