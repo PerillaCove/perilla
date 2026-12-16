@@ -1,5 +1,5 @@
 {
-  "name": "@writing-system/core",
+  "name": "@perilla/core",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -13,7 +13,7 @@
     "@platejs/table": "*",
     "@sinclair/typebox": "*",
     "@tanstack/react-virtual": "*",
-    "@writing-system/host": "*",
+    "@perilla/host": "*",
     "d3-dsv": "*",
     "katex": "*",
     "mermaid": "*",

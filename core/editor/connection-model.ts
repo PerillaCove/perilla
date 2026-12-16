@@ -3,7 +3,7 @@ import type {
   ConnectionOccurrenceLocation,
   WritingConnection,
   WritingIdentity,
-} from "@writing-system/host/contracts";
+} from "@perilla/host/contracts";
 import { isConnectionOriginAnchor } from "./writing-document";
 
 export const sameWriting = (a: WritingIdentity, b: WritingIdentity) =>

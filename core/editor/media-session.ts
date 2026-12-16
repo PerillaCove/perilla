@@ -1,10 +1,10 @@
-import type { AssetRecord } from "@writing-system/host/editor/writing-api";
+import type { AssetRecord } from "@perilla/host/editor/writing-api";
 import type {
   WritingEditorServices,
   WritingMediaServices,
   WritingUpdate,
 } from "./editor-services";
-import { LABELS } from "@writing-system/host/user-facing-labels";
+import { LABELS } from "@perilla/host/user-facing-labels";
 
 import { collectAssetIds, remapAssetIds } from "../asset-references";
 

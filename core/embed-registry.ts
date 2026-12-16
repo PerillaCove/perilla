@@ -1,7 +1,7 @@
 import {
   customEmbeds,
   type EmbedProps,
-} from "@writing-system/host/embed-registry";
+} from "@perilla/host/embed-registry";
 
 export type EmbedDefinition = {
   /** Registry key stored as `component` on the node. */

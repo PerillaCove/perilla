@@ -11,11 +11,11 @@
  */
 
 import type { KeyboardEvent, ReactNode, MouseEventHandler } from "react";
-import type { WritingTheme } from "@writing-system/host/writing-theme";
+import type { WritingTheme } from "@perilla/host/writing-theme";
 import type { HighlightSegment } from "./editor/writing-search";
 import { ThemeToggle } from "./ThemeToggle";
-import { BrandMark } from "@writing-system/host/BrandMark";
-import { LABELS } from "@writing-system/host/user-facing-labels";
+import { BrandMark } from "@perilla/host/BrandMark";
+import { LABELS } from "@perilla/host/user-facing-labels";
 
 /**
  * The brand row, with an optional theme control when the host owns that action.

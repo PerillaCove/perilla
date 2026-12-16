@@ -38,7 +38,7 @@ import {
 } from "./connection-graph-drag";
 import { ConnectionGraphCluster } from "./ConnectionGraphCluster";
 import { EMPTY_OVERRIDES, pruneGraphLayout } from "./connection-graph-layout";
-import { LABELS } from "@writing-system/host/user-facing-labels";
+import { LABELS } from "@perilla/host/user-facing-labels";
 import { useDismissOnOutside } from "./use-dismiss-on-outside";
 import { useConnectionGraphDrag } from "./use-connection-graph-drag";
 import { clipLine } from "./writing-search";

@@ -8,7 +8,7 @@ import type {
   PublishedOutgoingConnection,
   PublishedIncomingConnection,
   PublishedWritingDirectoryEntry,
-} from "@writing-system/host/contracts";
+} from "@perilla/host/contracts";
 import {
   outgoingReferenceIndex,
   type ResolvedOutgoingReference,
@@ -35,7 +35,7 @@ export type {
   PublishedOutgoingConnection,
   PublishedIncomingConnection,
   PublishedWritingDirectoryEntry,
-} from "@writing-system/host/contracts";
+} from "@perilla/host/contracts";
 
 export const extractPublishedConnections = ({
   value,

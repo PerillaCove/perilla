@@ -3,22 +3,22 @@ import { createRoot } from "react-dom/client";
 import {
   WritingEditor,
   type WritingEditorHandle,
-} from "@writing-system/core/editor/WritingEditor";
-import { buildWorkspaceNotes } from "@writing-system/core/editor/workspace-headings";
-import { extractIncomingConnections } from "@writing-system/core/editor/extract-connections";
+} from "@perilla/core/editor/WritingEditor";
+import { buildWorkspaceNotes } from "@perilla/core/editor/workspace-headings";
+import { extractIncomingConnections } from "@perilla/core/editor/extract-connections";
 import type {
   WritingArrival,
   WritingDestination,
-} from "@writing-system/core/writing-position";
+} from "@perilla/core/writing-position";
 import type { PublicationRecord, WritingRecord } from "./contracts";
 import { localServices, readDrafts, addDraft, deleteDraft } from "./library";
 import "./style";
 
-import { WritingList } from "@writing-system/core/workspace/WritingList";
-import { WritingWorkspaceShell } from "@writing-system/core/workspace/WritingWorkspaceShell";
-import { buildWritingSearchEntries } from "@writing-system/core/editor/writing-search";
+import { WritingList } from "@perilla/core/workspace/WritingList";
+import { WritingWorkspaceShell } from "@perilla/core/workspace/WritingWorkspaceShell";
+import { buildWritingSearchEntries } from "@perilla/core/editor/writing-search";
 import { LABELS } from "./features/writing/user-facing-labels";
-import { useReaderTheme } from "@writing-system/core/reader/reader-theme";
+import { useReaderTheme } from "@perilla/core/reader/reader-theme";
 
 const noPublications: PublicationRecord[] = [];
 

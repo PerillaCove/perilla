@@ -1,11 +1,11 @@
 import type {
   GraphLayout,
   PublishedImage,
-} from "@writing-system/host/contracts";
+} from "@perilla/host/contracts";
 import type {
   AssetRecord,
   WritingRecord,
-} from "@writing-system/host/editor/writing-api";
+} from "@perilla/host/editor/writing-api";
 
 export type WritingUpdate = {
   graphLayout?: GraphLayout;

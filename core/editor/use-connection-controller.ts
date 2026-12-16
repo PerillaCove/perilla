@@ -9,7 +9,7 @@ import {
 } from "react";
 import type { TRange } from "platejs";
 import type { PlateEditor } from "platejs/react";
-import { LABELS } from "@writing-system/host/user-facing-labels";
+import { LABELS } from "@perilla/host/user-facing-labels";
 import type { WritingTargetGroup } from "./components/WritingTargetPicker";
 import { connectionPointerCanHover } from "./connection-pointer";
 import {

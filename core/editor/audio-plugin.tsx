@@ -2,7 +2,7 @@ import { useContext } from "react";
 import { createPlatePlugin, type PlateElementProps } from "platejs/react";
 import { AudioPlayer } from "../AudioPlayer";
 import { TITLE_AUDIO } from "../audio-presentation";
-import { LABELS } from "@writing-system/host/user-facing-labels";
+import { LABELS } from "@perilla/host/user-facing-labels";
 import type { AudioElement } from "./writing-types";
 import { MediaUiContext } from "./media-ui";
 import { useNodeEdits } from "./use-node-edits";

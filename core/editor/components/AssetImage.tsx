@@ -8,7 +8,7 @@ import type { TElement } from "platejs";
 import { useMediaArrival } from "../../use-media-arrival";
 import { useAssetUrl } from "../use-asset-url";
 import { LoadingImage } from "../../LoadingImage";
-import { LABELS } from "@writing-system/host/user-facing-labels";
+import { LABELS } from "@perilla/host/user-facing-labels";
 import { publishedImageSource } from "../../published-images";
 
 export const AssetImage = ({

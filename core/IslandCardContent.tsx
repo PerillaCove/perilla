@@ -1,7 +1,7 @@
 import { useState, type ImgHTMLAttributes, type ReactNode } from "react";
 import { LoadingImage } from "./LoadingImage";
-import { LABELS } from "@writing-system/host/user-facing-labels";
-import "@writing-system/host/island-card.css";
+import { LABELS } from "@perilla/host/user-facing-labels";
+import "@perilla/host/island-card.css";
 
 /** Shared card contents; the surrounding surface owns navigation and controls. */
 export function IslandCardContent({

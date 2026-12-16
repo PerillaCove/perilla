@@ -1,4 +1,4 @@
-import { graphNodeId } from "@writing-system/host/contracts";
+import { graphNodeId } from "@perilla/host/contracts";
 /** Pure geometry shared by every draggable graph presentation entity. */
 
 import type { GraphEdge } from "./connection-graph-model";

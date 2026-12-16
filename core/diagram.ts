@@ -1,7 +1,7 @@
 import mermaid from "mermaid";
 import { detectFlowchart, flowchart } from "@mermaid-js/diagram-flowchart";
-import theme from "@writing-system/host/diagram-theme.css?inline";
-import flowTheme from "@writing-system/host/flowchart-theme.css?inline";
+import theme from "@perilla/host/diagram-theme.css?inline";
+import flowTheme from "@perilla/host/flowchart-theme.css?inline";
 
 const accentTones = ["coral", "sky", "blend"] as const;
 const decisionShapes = new Set(["diamond", "question", "decision", "diam"]);

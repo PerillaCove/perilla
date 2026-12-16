@@ -17,8 +17,8 @@ import {
 } from "./editor/popover-placement";
 import type { AssetResolver } from "./editor/editor-services";
 import { IslandCardContent } from "./IslandCardContent";
-import { LABELS } from "@writing-system/host/user-facing-labels";
-import "@writing-system/host/connection-preview.css";
+import { LABELS } from "@perilla/host/user-facing-labels";
+import "@perilla/host/connection-preview.css";
 
 const CONNECTION_PREVIEW_WIDTH = 320;
 

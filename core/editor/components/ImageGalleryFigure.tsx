@@ -8,11 +8,11 @@ import {
   separateImageGallery,
 } from "../media-edits";
 import { MediaUiContext } from "../media-ui";
-import { LABELS } from "@writing-system/host/user-facing-labels";
+import { LABELS } from "@perilla/host/user-facing-labels";
 import { useNodeEdits } from "../use-node-edits";
 import { GlassArrowButton } from "../../GlassArrowButton";
 import { AssetImage } from "./AssetImage";
-import { MediaFigure, MediaEditingControls } from "@writing-system/host/editor/components/MediaFigure";
+import { MediaFigure, MediaEditingControls } from "@perilla/host/editor/components/MediaFigure";
 import { NodeTextField } from "./NodeTextField";
 
 const quietAction = "nl-glass-button media-overlay-action";

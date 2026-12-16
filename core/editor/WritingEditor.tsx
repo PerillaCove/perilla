@@ -1,4 +1,4 @@
-import { useEditorHost, type HostOptions } from "@writing-system/host/editor/editor-host";
+import { useEditorHost, type HostOptions } from "@perilla/host/editor/editor-host";
 import type { SlateEditor } from "platejs";
 import {
   ConnectionPreview,
@@ -22,7 +22,7 @@ import { Plate, usePlateEditor, type PlateEditor } from "platejs/react";
 import type { Value } from "platejs";
 import { insertWritingBlock } from "./block-edits";
 import { useInsertionSelection } from "./use-insertion-selection";
-import "@writing-system/host/editor/writing.css";
+import "@perilla/host/editor/writing.css";
 import type { WritingConnection, WritingValue } from "./writing-types";
 import { buildHeadingIndex } from "./heading-index";
 import { useActiveOutline } from "./use-active-outline";
@@ -88,8 +88,8 @@ import {
   insertEquationAtSelection,
   insertEquationBlock,
 } from "./equation-edits";
-import type { WritingRecord } from "@writing-system/host/editor/writing-api";
-import type { WritingEditorServices } from "@writing-system/host/editor/editor-services";
+import type { WritingRecord } from "@perilla/host/editor/writing-api";
+import type { WritingEditorServices } from "@perilla/host/editor/editor-services";
 import { useWritingSave } from "./use-writing-save";
 import { useWritingMedia } from "./use-writing-media";
 import { createMediaSession } from "./media-session";
@@ -100,8 +100,8 @@ import { titleAudio, TITLE_AUDIO } from "../audio-presentation";
 import { AudioAttachmentSlot } from "../AudioAttachment";
 import { EditorOpening, EditorOpeningContext } from "./editor-opening";
 import { computeHeadingAnchors } from "../article-model";
-import { LABELS } from "@writing-system/host/user-facing-labels";
-import { headingShareUrl } from "@writing-system/host/writing-page-url";
+import { LABELS } from "@perilla/host/user-facing-labels";
+import { headingShareUrl } from "@perilla/host/writing-page-url";
 import { headingByBlockId } from "../heading-lookup";
 
 import { useDismissOnOutside } from "./use-dismiss-on-outside";

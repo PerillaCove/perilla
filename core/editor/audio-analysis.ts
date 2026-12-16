@@ -1,5 +1,5 @@
 import { AUDIO_PEAK_COUNT } from "../audio-model";
-import { LABELS } from "@writing-system/host/user-facing-labels";
+import { LABELS } from "@perilla/host/user-facing-labels";
 
 export function audioPeaks(channels: Float32Array[]): number[] {
   const length = channels[0]?.length ?? 0;

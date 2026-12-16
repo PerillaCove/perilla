@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { LABELS } from "@writing-system/host/user-facing-labels";
+import { LABELS } from "@perilla/host/user-facing-labels";
 
 const COPIED_DURATION_MS = 1600;
 

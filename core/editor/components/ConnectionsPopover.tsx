@@ -20,7 +20,7 @@ import type { ConnectionRow } from "../extract-connections";
 import type { PopoverPlacement } from "../popover-placement";
 import { isConnectionOriginAnchor } from "../writing-document";
 import { NoteChip } from "../../connections-panel";
-import { LABELS } from "@writing-system/host/user-facing-labels";
+import { LABELS } from "@perilla/host/user-facing-labels";
 
 type DisplayRow = {
   count: number;

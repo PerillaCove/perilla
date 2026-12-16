@@ -1,5 +1,5 @@
 import { LoadingImage } from "./LoadingImage";
-import { LABELS } from "@writing-system/host/user-facing-labels";
+import { LABELS } from "@perilla/host/user-facing-labels";
 import type { WritingImageSource } from "./published-images";
 
 export function WritingCover({

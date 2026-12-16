@@ -11,8 +11,8 @@ import type {
   HeadingAnchor,
   WritingLinkTarget,
   PublishedWritingDirectoryEntry,
-} from "@writing-system/host/contracts";
-import { lockedWritingLinkReferenceId } from "@writing-system/host/contracts";
+} from "@perilla/host/contracts";
+import { lockedWritingLinkReferenceId } from "@perilla/host/contracts";
 import type {
   EditorElement,
   EditorInline,
@@ -38,14 +38,14 @@ export { collectAssetIds } from "./asset-references";
 import {
   canonicalWritingPageUrl,
   writingPageFromUrl,
-} from "@writing-system/host/writing-page-url";
+} from "@perilla/host/writing-page-url";
 
 export type {
   ResolvedOutgoingReference,
   AuthoredConnectionReference,
   HeadingAnchor,
   WritingLinkTarget,
-} from "@writing-system/host/contracts";
+} from "@perilla/host/contracts";
 
 /** Public targets use writing/heading identity; private documents use their
  * normalized occurrence IDs without exposing private writing IDs in artifacts. */

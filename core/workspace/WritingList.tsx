@@ -7,7 +7,7 @@ import {
   type ReactNode,
 } from "react";
 import { WritingRows } from "./WritingRows";
-import type { WritingTheme } from "@writing-system/host/writing-theme";
+import type { WritingTheme } from "@perilla/host/writing-theme";
 import {
   Highlighted,
   SidebarChrome,
@@ -24,7 +24,7 @@ import {
   searchWritings,
   type WritingSearchEntry,
 } from "../editor/writing-search";
-import { LABELS } from "@writing-system/host/user-facing-labels";
+import { LABELS } from "@perilla/host/user-facing-labels";
 
 /** Search and selection work independently of the host's account controls. */
 export const WritingList = ({

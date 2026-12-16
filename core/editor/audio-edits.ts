@@ -1,6 +1,6 @@
 import type { SlateEditor, TElement } from "platejs";
 import type { AudioElement } from "./writing-types";
-import { LABELS } from "@writing-system/host/user-facing-labels";
+import { LABELS } from "@perilla/host/user-facing-labels";
 
 export const audioIndex = (editor: SlateEditor, element: TElement) =>
   editor.children.findIndex(

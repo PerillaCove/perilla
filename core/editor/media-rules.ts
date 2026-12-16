@@ -5,8 +5,8 @@
  */
 
 import type { EditorElement, ImageGalleryItem } from "./writing-types";
-import { ACCEPTED_MEDIA_TYPES } from "@writing-system/host/contracts";
-export { ACCEPTED_MEDIA_TYPES, type AcceptedMediaType } from "@writing-system/host/contracts";
+import { ACCEPTED_MEDIA_TYPES } from "@perilla/host/contracts";
+export { ACCEPTED_MEDIA_TYPES, type AcceptedMediaType } from "@perilla/host/contracts";
 
 const accepted = new Set<string>(ACCEPTED_MEDIA_TYPES);
 

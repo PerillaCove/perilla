@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { LABELS } from "@writing-system/host/user-facing-labels";
+import { LABELS } from "@perilla/host/user-facing-labels";
 import type { ConnectionEdit } from "../connection-edits";
 import type { ConnectionDestination } from "../connection-rules";
 import { normalizeExternalUrl } from "../url-validation";

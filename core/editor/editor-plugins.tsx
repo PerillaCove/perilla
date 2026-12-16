@@ -20,14 +20,14 @@ import {
   HeadingSectionPlugin,
 } from "./use-collapsed-sections";
 import { insertBreakElement } from "./break-edits";
-import { LABELS } from "@writing-system/host/user-facing-labels";
+import { LABELS } from "@perilla/host/user-facing-labels";
 import { IslandCardContent } from "../IslandCardContent";
 import { useAssetUrl } from "./use-asset-url";
 import { useMediaArrival } from "../use-media-arrival";
 import type { AuthoredConnectionReference } from "./writing-types";
 
-import { EmbedElement } from "@writing-system/host/editor/EmbedEditor";
-import { writingPageFromUrl } from "@writing-system/host/writing-page-url";
+import { EmbedElement } from "@perilla/host/editor/EmbedEditor";
+import { writingPageFromUrl } from "@perilla/host/writing-page-url";
 import {
   BoldPlugin,
   CodePlugin,
@@ -93,7 +93,7 @@ import {
   MediaCaption,
   MediaFields,
   MediaFigure,
-} from "@writing-system/host/editor/components/MediaFigure";
+} from "@perilla/host/editor/components/MediaFigure";
 import { useNodeEdits } from "./use-node-edits";
 import { useDismissOnOutside } from "./use-dismiss-on-outside";
 import {

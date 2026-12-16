@@ -17,7 +17,7 @@
  */
 
 import { useEffect, useRef, useState } from "react";
-import { LABELS } from "@writing-system/host/user-facing-labels";
+import { LABELS } from "@perilla/host/user-facing-labels";
 
 /** Fallback height for browsers without `field-sizing: content` — the
  *  textarea gets one row per source line, with enough initial room for TeX

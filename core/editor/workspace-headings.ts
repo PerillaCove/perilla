@@ -18,8 +18,8 @@ import {
   computeHeadingPreviewAnchors,
   type HeadingAnchor,
 } from "../article-model";
-import { LABELS } from "@writing-system/host/user-facing-labels";
-import type { WritingRecord } from "@writing-system/host/editor/writing-api";
+import { LABELS } from "@perilla/host/user-facing-labels";
+import type { WritingRecord } from "@perilla/host/editor/writing-api";
 
 export type WorkspaceHeading = Pick<HeadingIndexEntry, "blockId" | "text"> &
   Partial<Pick<HeadingIndexEntry, "level" | "path" | "noteId">>;

@@ -1,1 +1,1 @@
-export type * from "@writing-system/core/editor/editor-services";
+export type * from "@perilla/core/editor/editor-services";

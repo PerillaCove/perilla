@@ -1,6 +1,6 @@
 import { SearchPicker } from "./SearchPicker";
 import type { WorkspaceHeading } from "../workspace-headings";
-import { LABELS } from "@writing-system/host/user-facing-labels";
+import { LABELS } from "@perilla/host/user-facing-labels";
 
 export type WritingTargetGroup = {
   noteId: string;

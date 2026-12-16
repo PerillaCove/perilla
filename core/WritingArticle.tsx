@@ -28,14 +28,14 @@ import type {
   PublishedImages,
   WritingIdentity,
   PublishedWritingDirectoryEntry,
-} from "@writing-system/host/contracts";
+} from "@perilla/host/contracts";
 import { publishedImageSource } from "./published-images";
 import { useMediaArrival } from "./use-media-arrival";
 import { useAssetUrl } from "./editor/use-asset-url";
 import type { AssetResolver } from "./editor/editor-services";
 import { GlassArrowButton } from "./GlassArrowButton";
 import { LoadingImage } from "./LoadingImage";
-import { CustomEmbed } from "@writing-system/host/CustomEmbed";
+import { CustomEmbed } from "@perilla/host/CustomEmbed";
 import type {
   CodeBlockElement,
   CoverElement,
@@ -78,8 +78,8 @@ import {
   isSiteUrl,
   writingUrl,
   writingPageFromUrl,
-} from "@writing-system/host/writing-page-url";
-import { LABELS } from "@writing-system/host/user-facing-labels";
+} from "@perilla/host/writing-page-url";
+import { LABELS } from "@perilla/host/user-facing-labels";
 import { scrollToElement } from "./scroll-to-element";
 import { typesetTexToHtml } from "./equation-typesetting";
 import { HeadingLinkButton } from "./HeadingLinkButton";

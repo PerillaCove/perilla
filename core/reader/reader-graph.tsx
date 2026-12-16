@@ -7,7 +7,7 @@ import {
 } from "react";
 import { useConnectionColumn } from "../connections-panel";
 import type { ConnectionGraph as Graph } from "../editor/ConnectionGraph";
-import { LABELS } from "@writing-system/host/user-facing-labels";
+import { LABELS } from "@perilla/host/user-facing-labels";
 
 const ConnectionGraph = lazy(() =>
   import("../editor/ConnectionGraph").then((module) => ({

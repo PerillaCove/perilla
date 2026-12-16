@@ -1,7 +1,7 @@
-import type { WritingRecord } from "@writing-system/host/editor/writing-api";
+import type { WritingRecord } from "@perilla/host/editor/writing-api";
 import { extractPlainText, normalizeWritingDocument } from "./writing-document";
-import { makeSearchEntry, type WritingSearchEntry } from "@writing-system/host/search";
-export * from "@writing-system/host/search";
+import { makeSearchEntry, type WritingSearchEntry } from "@perilla/host/search";
+export * from "@perilla/host/search";
 
 export const buildWritingSearchEntries = (
   notes: WritingRecord[],

@@ -1,8 +1,8 @@
 import { useEffect, type ReactNode } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { LABELS } from "@writing-system/host/user-facing-labels";
+import { LABELS } from "@perilla/host/user-facing-labels";
 import { ThemeToggle } from "../ThemeToggle";
-import type { WritingTheme } from "@writing-system/host/writing-theme";
+import type { WritingTheme } from "@perilla/host/writing-theme";
 
 export function WritingWorkspaceShell({
   sidebar,

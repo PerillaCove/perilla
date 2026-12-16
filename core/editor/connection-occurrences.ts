@@ -7,7 +7,7 @@ import type {
   InternalReferenceElement,
   WritingValue,
 } from "./writing-types";
-import type { WritingConnectionOccurrence } from "@writing-system/host/contracts";
+import type { WritingConnectionOccurrence } from "@perilla/host/contracts";
 import {
   authoredConnectionTargetsOf,
   getInlineText,

@@ -10,7 +10,7 @@ import type {
   TableElement,
   TableCell,
 } from "./writing-types";
-import type { AuthoredConnectionReference } from "@writing-system/host/contracts";
+import type { AuthoredConnectionReference } from "@perilla/host/contracts";
 import {
   authoredConnectionTargetsOf,
   getInlineText,

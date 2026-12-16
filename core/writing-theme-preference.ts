@@ -1,4 +1,4 @@
-import { THEME_CHANGE_EVENT } from "@writing-system/host/preferences";
+import { THEME_CHANGE_EVENT } from "@perilla/host/preferences";
 
 /** Shared by the editor, reader, and world; independent of React and Jotai. */
 export type WritingTheme = "light" | "dark";

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { LABELS } from "@writing-system/host/user-facing-labels";
+import { LABELS } from "@perilla/host/user-facing-labels";
 import { InsertionChooser, InsertionChoice } from "./InsertionChooser";
 
 const choices = [

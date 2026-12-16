@@ -4,7 +4,7 @@ import { AudioIcon } from "./AudioIcon";
 import { type AudioAnchor, audioLabel } from "./audio-presentation";
 import { useAudioAttachmentTarget } from "./AudioAttachment";
 import { EmbedBoundary } from "./components/EmbedBoundary";
-import "@writing-system/host/audio.css";
+import "@perilla/host/audio.css";
 
 const AudioControls = import.meta.env.SSR
   ? null

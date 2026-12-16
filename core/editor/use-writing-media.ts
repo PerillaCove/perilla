@@ -9,7 +9,7 @@ import type { RangeRef, TElement, SlateEditor } from "platejs";
 import {
   isUnsupportedMedia,
   type AssetRecord,
-} from "@writing-system/host/editor/writing-api";
+} from "@perilla/host/editor/writing-api";
 import type { WritingMediaServices } from "./editor-services";
 import type { SaveState } from "./use-writing-save";
 import type { useInsertionSelection } from "./use-insertion-selection";
@@ -27,7 +27,7 @@ import {
   placeCover,
 } from "./media-edits";
 import { replaceAudio, audioIndex } from "./audio-edits";
-import { LABELS } from "@writing-system/host/user-facing-labels";
+import { LABELS } from "@perilla/host/user-facing-labels";
 import type { AudioElement } from "./writing-types";
 import { AudioPlugin } from "./audio-plugin";
 import { useStableHandler } from "./use-stable-handler";

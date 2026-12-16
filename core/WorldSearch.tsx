@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
-import { READER_SEARCH_QUERY_LIMIT } from "@writing-system/host/search";
+import { READER_SEARCH_QUERY_LIMIT } from "@perilla/host/search";
 import { useMediaQuery } from "./lib/use-media-query";
 
 export function WorldSearch({

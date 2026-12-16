@@ -1,12 +1,12 @@
-import type { GraphLayout } from "@writing-system/host/contracts";
+import type { GraphLayout } from "@perilla/host/contracts";
 import { useEffect, useRef, useState } from "react";
 import { AutosaveScheduler, type AutosaveOutcome } from "./autosave";
 import { useStableHandler } from "./use-stable-handler";
 import type { SaveWriting, SaveWritingResult } from "./editor-services";
-import type { WritingRecord } from "@writing-system/host/editor/writing-api";
+import type { WritingRecord } from "@perilla/host/editor/writing-api";
 import type { WritingValue } from "./writing-types";
 import { extractPlainText, serializeWritingDocument } from "./writing-document";
-import { LABELS } from "@writing-system/host/user-facing-labels";
+import { LABELS } from "@perilla/host/user-facing-labels";
 
 export type SaveState =
   "clean" | "dirty" | "saving" | "saved" | "error" | "conflict";

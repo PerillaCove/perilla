@@ -1,4 +1,4 @@
-import type { PublishedImage } from "@writing-system/host/contracts";
+import type { PublishedImage } from "@perilla/host/contracts";
 
 export type WritingImageSource = {
   src: string;

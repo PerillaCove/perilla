@@ -14,7 +14,7 @@ import {
   type ReactNode,
 } from "react";
 
-import { restorePanelLabels } from "@writing-system/host/user-facing-labels";
+import { restorePanelLabels } from "@perilla/host/user-facing-labels";
 
 const PANEL_MIN_WIDTH = 240;
 const PANEL_MAX_WIDTH = 720;

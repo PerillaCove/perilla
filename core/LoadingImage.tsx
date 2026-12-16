@@ -9,9 +9,9 @@ import {
   type ReactNode,
   type Ref,
 } from "react";
-import { LoadingStatus } from "@writing-system/host/LoadingStatus";
-import { LABELS } from "@writing-system/host/user-facing-labels";
-import { ImageHandoffContext, publicImageIdentity } from "@writing-system/host/image-handoff";
+import { LoadingStatus } from "@perilla/host/LoadingStatus";
+import { LABELS } from "@perilla/host/user-facing-labels";
+import { ImageHandoffContext, publicImageIdentity } from "@perilla/host/image-handoff";
 
 const subscribe = () => () => {};
 const clientSnapshot = () => true;

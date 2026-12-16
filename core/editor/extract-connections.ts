@@ -5,15 +5,15 @@ import type {
   WritingValue,
   WritingLinkResolver,
 } from "./writing-types";
-import { writingPageFromUrl } from "@writing-system/host/writing-page-url";
+import { writingPageFromUrl } from "@perilla/host/writing-page-url";
 import type { HeadingAnchor } from "../article-model";
 import { buildHeadingIndex, headingIndexByBlockId } from "./heading-index";
 import { collectConnectionOccurrences } from "./connection-occurrences";
 import type {
   WritingConnectionOccurrence,
   WritingIdentity,
-} from "@writing-system/host/contracts";
-import { LABELS } from "@writing-system/host/user-facing-labels";
+} from "@perilla/host/contracts";
+import { LABELS } from "@perilla/host/user-facing-labels";
 import {
   connectionEndpoint,
   connectionIndex,

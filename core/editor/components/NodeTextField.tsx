@@ -9,7 +9,7 @@
 
 import { useContext, useRef, useState } from "react";
 
-import { LABELS } from "@writing-system/host/user-facing-labels";
+import { LABELS } from "@perilla/host/user-facing-labels";
 import { MediaEditingContext } from "../media-ui";
 
 export const NodeTextField = ({

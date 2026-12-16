@@ -1,6 +1,6 @@
 import { isHeadingType } from "./editor/writing-document";
 import type { AudioElement } from "./editor/writing-types";
-import { LABELS } from "@writing-system/host/user-facing-labels";
+import { LABELS } from "@perilla/host/user-facing-labels";
 
 export const TITLE_AUDIO = Symbol("writing-title");
 export type AudioAnchor = string | typeof TITLE_AUDIO;

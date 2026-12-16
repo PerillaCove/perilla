@@ -1,4 +1,4 @@
-import { graphGroupId, remapGraphLayout } from "@writing-system/host/contracts";
+import { graphGroupId, remapGraphLayout } from "@perilla/host/contracts";
 /**
  * Deterministic ways of looking at one semantic connections graph. The model
  * owns which nodes belong together; this module decides whether those groups
@@ -47,8 +47,8 @@ export type GraphPresentationMode = "clustered" | "scattered";
 export const DEFAULT_GRAPH_PRESENTATION: GraphPresentationMode = "clustered";
 
 /** Where a writer has dragged a standalone node or compound writing. */
-export type { GraphLayout as GraphNodeOverrides } from "@writing-system/host/contracts";
-import type { GraphLayout as GraphNodeOverrides } from "@writing-system/host/contracts";
+export type { GraphLayout as GraphNodeOverrides } from "@perilla/host/contracts";
+import type { GraphLayout as GraphNodeOverrides } from "@perilla/host/contracts";
 
 export type GraphView = { scale: number; x: number; y: number };
 

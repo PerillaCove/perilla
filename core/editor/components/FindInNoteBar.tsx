@@ -12,7 +12,7 @@
  */
 
 import type { KeyboardEvent, RefObject } from "react";
-import { LABELS } from "@writing-system/host/user-facing-labels";
+import { LABELS } from "@perilla/host/user-facing-labels";
 
 const stepButtonClass =
   "flex h-[26px] w-[26px] items-center justify-center rounded-[7px] text-[11px] text-nl-ink-2 transition hover:bg-nl-hover hover:text-nl-ink disabled:opacity-40 disabled:hover:bg-transparent";

@@ -13,7 +13,7 @@ import type { KeyboardEvent } from "react";
 import type { HeadingIndexEntry } from "../writing-types";
 import { outlineDepth } from "../outline";
 import { filterHeadingGroups } from "../heading-filter";
-import { LABELS } from "@writing-system/host/user-facing-labels";
+import { LABELS } from "@perilla/host/user-facing-labels";
 import { SIDEBAR_LABEL_CLASS } from "../../sidebar-chrome";
 
 /**

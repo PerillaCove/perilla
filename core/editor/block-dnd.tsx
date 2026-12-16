@@ -13,7 +13,7 @@ import {
 import { useEditorRef, type PlateElementProps } from "platejs/react";
 import { OBJECT_BLOCK_TYPES } from "./block-edits";
 import { HeadingSectionPlugin } from "./use-collapsed-sections";
-import { LABELS } from "@writing-system/host/user-facing-labels";
+import { LABELS } from "@perilla/host/user-facing-labels";
 
 export const canDropWritingBlock: CanDropCallback = ({
   editor,

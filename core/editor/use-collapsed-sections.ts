@@ -1,4 +1,4 @@
-import { collapsedSectionsKey } from "@writing-system/host/preferences";
+import { collapsedSectionsKey } from "@perilla/host/preferences";
 import { writingViewStorage } from "../view-storage";
 /**
  * Collapsing a section, which is a way of *looking* at a writing rather than

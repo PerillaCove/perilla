@@ -3,9 +3,9 @@ import type { WritingEditorServices } from "./features/writing/editor/editor-ser
 import {
   fileMediaType,
   isAcceptedMediaType,
-} from "@writing-system/core/editor/media-rules";
+} from "@perilla/core/editor/media-rules";
 import { checkDocument } from "./draft-document";
-import { extractPlainText } from "@writing-system/core/editor/writing-document";
+import { extractPlainText } from "@perilla/core/editor/writing-document";
 
 export function createDraft(
   title = "",

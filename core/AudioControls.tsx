@@ -9,7 +9,7 @@ import {
 import { audioTime } from "./audio-model";
 import { audioLabel } from "./audio-presentation";
 import { AudioIcon } from "./AudioIcon";
-import { LABELS } from "@writing-system/host/user-facing-labels";
+import { LABELS } from "@perilla/host/user-facing-labels";
 
 let active: HTMLAudioElement | null = null;
 

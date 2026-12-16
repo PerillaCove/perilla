@@ -1,4 +1,4 @@
-import { canonicalWritingPageUrl } from "@writing-system/host/writing-page-url";
+import { canonicalWritingPageUrl } from "@perilla/host/writing-page-url";
 
 const SAFE_SCHEMES = new Set(["http:", "https:"]);
 

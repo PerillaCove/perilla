@@ -1,11 +1,11 @@
 import type { PlateElementProps } from "platejs/react";
-import { getEmbedDefinition } from "@writing-system/core/embed-registry";
+import { getEmbedDefinition } from "@perilla/core/embed-registry";
 import {
   MediaCaption,
   MediaFields,
   MediaFigure,
 } from "./components/MediaFigure";
-import { useNodeEdits } from "@writing-system/core/editor/use-node-edits";
+import { useNodeEdits } from "@perilla/core/editor/use-node-edits";
 /**
  * Embeds are void in the editor: the document carries only a registry key
  * and validated props. The editor shows those fields and a caption.

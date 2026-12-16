@@ -3,9 +3,9 @@ import {
   graphGroupId,
   type GraphIdentityMapping,
   type WritingIdentity,
-} from "@writing-system/host/contracts";
+} from "@perilla/host/contracts";
 import { crossesWritings, isLocalEndpoint } from "./connection-model";
-import { LABELS } from "@writing-system/host/user-facing-labels";
+import { LABELS } from "@perilla/host/user-facing-labels";
 /**
  * The connections graph as meaning, before it becomes a picture. This pure
  * derivation owns node identity, weighted edges, and which foreign-writing

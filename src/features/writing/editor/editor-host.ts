@@ -2,7 +2,7 @@ import type { ReactElement, ReactNode } from "react";
 import type { SlateEditor } from "platejs";
 import type { WritingEditorServices } from "./editor-services";
 import type { PublicationRecord, WritingRecord } from "./writing-api";
-import type { AutosaveOutcome } from "@writing-system/core/editor/autosave";
+import type { AutosaveOutcome } from "@perilla/core/editor/autosave";
 import { LABELS } from "../user-facing-labels";
 
 export type HostOptions = {

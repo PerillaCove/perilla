@@ -1,8 +1,8 @@
-import type { AuthoredConnectionReference } from "@writing-system/host/contracts";
+import type { AuthoredConnectionReference } from "@perilla/host/contracts";
 export type {
   AuthoredConnectionReference,
   WritingConnection,
-} from "@writing-system/host/contracts";
+} from "@perilla/host/contracts";
 
 export type HeadingLevel = 1 | 2 | 3 | 4 | 5 | 6;
 export type HeadingType = `h${HeadingLevel}`;
@@ -216,7 +216,7 @@ export type CodeBlockElement = {
 export type EmbedElement = {
   type: "embed";
   component: string;
-  props: import("@writing-system/host/embed-registry").EmbedProps;
+  props: import("@perilla/host/embed-registry").EmbedProps;
   caption?: string;
   children: [{ text: "" }];
   [key: string]: unknown;

@@ -7,21 +7,21 @@
 @tailwind utilities;
 
 :root {
-  --writing-system-document-bg-color: var(--nl-document-bg);
-  --writing-system-document-bg-image: none;
-  background-color: var(--writing-system-document-bg-color);
+  --perilla-document-bg-color: var(--nl-document-bg);
+  --perilla-document-bg-image: none;
+  background-color: var(--perilla-document-bg-color);
 }
 
 html {
   min-height: 100%;
-  background-color: var(--writing-system-document-bg-color);
+  background-color: var(--perilla-document-bg-color);
 }
 
 body,
 #root {
   min-height: 100vh;
   min-height: 100dvh;
-  background-color: var(--writing-system-document-bg-color);
+  background-color: var(--perilla-document-bg-color);
 }
 
 /* A collapsed heading's section. The blocks are marked as the editor renders

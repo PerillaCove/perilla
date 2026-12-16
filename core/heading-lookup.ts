@@ -1,4 +1,4 @@
-import type { HeadingAnchor } from "@writing-system/host/contracts";
+import type { HeadingAnchor } from "@perilla/host/contracts";
 
 // Saved snapshots replace their arrays; unchanged headings reuse their lookup.
 const directories = new WeakMap<

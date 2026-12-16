@@ -1,4 +1,4 @@
-import type { ReadingSearchResult } from "@writing-system/host/contracts";
+import type { ReadingSearchResult } from "@perilla/host/contracts";
 import {
   buildSnippet,
   compareSearchResults,
@@ -6,8 +6,8 @@ import {
   makeSearchEntry,
   READER_SEARCH_LIMIT,
   searchMatcher,
-} from "@writing-system/host/search";
-import type { DirectoryEntry as WritingIndexEntry } from "@writing-system/host/contracts";
+} from "@perilla/host/search";
+import type { DirectoryEntry as WritingIndexEntry } from "@perilla/host/contracts";
 
 export function readerSearchResults(
   writings: WritingIndexEntry[],
