@@ -1,4 +1,4 @@
-/** Media types supported by the editor and static publisher. */
+/** Media types supported by the editor. */
 export const ACCEPTED_MEDIA_TYPES = [
   "image/jpeg",
   "image/png",

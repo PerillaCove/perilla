@@ -1,6 +1,18 @@
-# The Writing System
+# Perilla
 
-This writing system is designed to bridge seemingly-distant islands into a coherent world of total clarity.
+Perilla is a local writing app for connecting drafts, passages and headings into a coherent world.
+
+## Local writing and shared rendering
+
+```mermaid
+flowchart TD
+  A["Perilla"] --> E["Shared editor"]
+  E <-->|In Perilla| L["Drafts and attachments in this browser"]
+  L --> S["Local search and connections"]
+  H["Separate publishing host"] --> E
+  H --> R["Shared article renderer"]
+  H --> P["Host-owned publishing, access and delivery"]
+```
 
 ## One connection, two perspectives
 
@@ -14,7 +26,9 @@ flowchart TD
   style C fill:#edf3ef,stroke:#597364,color:#203c2d
 ```
 
-## From draft to publication
+## Architecture of a separate publishing host
+
+### From draft to publication
 
 ```mermaid
 flowchart TD
@@ -28,7 +42,7 @@ flowchart TD
   style P fill:#edf1f7,stroke:#687c9a,color:#293b53
 ```
 
-## HTML first, then the interactive reader
+### HTML first, then the interactive reader
 
 ```mermaid
 flowchart TD
@@ -45,7 +59,7 @@ flowchart TD
   style I fill:#edf3ef,stroke:#597364,color:#203c2d
 ```
 
-## How republishing A changes the graph
+### How republishing A changes the graph
 
 ```mermaid
 flowchart TD
@@ -61,7 +75,7 @@ flowchart TD
   style New fill:#edf3ef,stroke:#597364,color:#203c2d
 ```
 
-## Where connections appear
+### Where connections appear
 
 ```mermaid
 flowchart TD
@@ -77,7 +91,7 @@ flowchart TD
   style M fill:#edf3ef,stroke:#597364,color:#203c2d
 ```
 
-## Harnessing the hash map
+### Harnessing the hash map
 
 ```mermaid
 flowchart TD
@@ -91,7 +105,7 @@ flowchart TD
   class W,C,I lookup
 ```
 
-## Media ownership
+### Media ownership
 
 ```mermaid
 flowchart LR
@@ -101,7 +115,7 @@ flowchart LR
   S["Site"] -->|Owns| I
 ```
 
-## When a slug becomes available
+### When a slug becomes available
 
 ```mermaid
 flowchart TD

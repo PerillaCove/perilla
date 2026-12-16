@@ -1,46 +1,34 @@
-# Running the writing system
+# Working on Perilla
+
+Perilla keeps drafts and attachments in your browser. You can write, search,
+connect islands and follow references without a publishing account or a server
+for your writing. The shared article renderer can also serve a separate host.
+Perilla has no publishing or site export.
+
+## Run locally
 
 Use a Node version supported by [package.json](package.json) and the pinned
-version of pnpm. From this directory, run
+version of pnpm.
 
 ```sh
 pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-Open the local URL printed by Vite. Two linked examples come with a new
-library. Drafts and attachments are stored in IndexedDB in this browser
-profile, specific to the protocol, hostname and port. Clearing site data
-can erase them. Removing a draft can leave its attachments in browser storage.
-Keep separate originals of important work. The site export does not back up
-your editor library.
+Open the local URL printed by Vite. A new library starts with two connected
+examples. Return to the same browser profile, protocol, hostname and port to
+reopen your library. Keep a separate copy of important work. Clearing site
+data can erase your writing, and deleting a draft can leave attachments in
+the browser.
 
-## Publishing
+If you used an earlier version to export a site, this editor leaves those
+snapshots alone. Only the site operator can take down files already hosted.
 
-Open an island and choose **Publish**. Review the slug, title and description,
-then confirm. The browser downloads the whole static site. **View** opens the
-local publication. **Republish** replaces that island’s last published version.
-Editing another draft leaves its published text unchanged. **Unpublish** leaves
-it out of the next download. These actions only affect your browser and the
-downloaded files. Upload the new site to make the change live.
+## Contribute
 
-Treat the entire archive as public, including searchable text and original
-media files with their metadata. Review links and permissions before sharing.
-External links and embedded players can direct readers to other services.
-Serve the extracted contents at the root of your own HTTPS site. Keep the
-editor on a separate, trusted origin. Upload only the contents of the ZIP.
-To withdraw a writing, replace the old site and clear any cached copies.
-
-The [README](README.md) describes the wider architecture. This distribution
-implements a local editor and a static reader. Gated access, payments, accounts,
-server storage and cache invalidation require a separate host implementation.
-There is no hosted publishing account or API key to configure.
-
-The editor and reader share [theme variables](src/features/writing/writing-tokens.css).
-Change them for your publication. Run `pnpm build:reader` after reader changes
-during development to refresh the export.
-
-## Checking a change
+Fork the repository and open a pull request against `main`. The maintainer
+decides which changes to merge after the checks pass. Use sample content in
+reports and tests. Leave personal drafts, media and browser data out of Git.
 
 ```sh
 pnpm test
@@ -49,6 +37,5 @@ pnpm exec playwright install chromium
 pnpm test:browser
 ```
 
-The browser check opens the built editor, publishes two islands, serves it on a
-second local origin and checks both static and interactive reading. Review
-the [permissions](NOTICE.md) before redistributing a build.
+Read the [architecture](README.md) and [permissions](NOTICE.md) before
+redistributing a build.

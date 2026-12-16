@@ -9,18 +9,6 @@ export const USER_NOUN = {
 const { singular, plural, indefinite } = USER_NOUN;
 export const LABELS = {
   gated: { title: "Restricted" },
-  downloadWritings: "Download writings",
-  preparingDownload: "Preparing download…",
-  downloadFailed: "Your writings could not be downloaded. Please try again.",
-  preview: {
-    title: "Preview",
-    nextRecommendation: `Next recommended ${plural}`,
-    previousRecommendation: `Previous recommended ${plural}`,
-    holds: `This ${singular} holds`,
-    words: (count: number) => (count === 1 ? "word" : "words"),
-    and: "and",
-    of: "of",
-  },
   audio: {
     comingSoon: "Coming soon",
     name: "Whisper",
@@ -70,9 +58,6 @@ export const LABELS = {
    *  searches is already evident — the list right under it. */
   search: "Search",
   searchLoading: "Loading search…",
-  readerConnectionsLoading: "Loading connections…",
-  readerIndexLoading: `Loading ${plural}…`,
-  readerIndexUnavailable: `The ${singular} list is unavailable.`,
   searchFailed: "Search could not load.",
   retry: "Try again",
   /** Stands in for a missing title — the saved value and the placeholder. */
@@ -81,7 +66,6 @@ export const LABELS = {
    *  note, which is what the keystroke means here. */
   findInNote: `Find in this ${singular}`,
   emptyState: `Select or create ${indefinite}.`,
-  publishAria: `Publish ${singular}`,
   /** The header button that summons the heading outline, and the panel's
    *  own small title. Bare thing-word: the flow already
    *  says which note it outlines. */
