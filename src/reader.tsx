@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { createRoot } from "react-dom/client";
 import katex from "katex";
-import { registerKatex } from "./features/writing/equation-typesetting";
+import { registerKatex } from "@writing-system/core/equation-typesetting";
 import { ReaderApp } from "./reader/ReaderApp";
 import { WorldPage } from "./reader/WorldPage";
 import type { Edition, World } from "./Reading";

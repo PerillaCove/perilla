@@ -1,12 +1,12 @@
 import { useMemo, useState } from "react";
-import { WorldSearch } from "../features/writing/WorldSearch";
-import { ThemeToggle } from "../features/writing/ThemeToggle";
-import { IslandCardContent } from "../features/writing/IslandCardContent";
-import { Highlighted } from "../features/writing/sidebar-chrome";
+import { WorldSearch } from "@writing-system/core/WorldSearch";
+import { ThemeToggle } from "@writing-system/core/ThemeToggle";
+import { IslandCardContent } from "@writing-system/core/IslandCardContent";
+import { Highlighted } from "@writing-system/core/sidebar-chrome";
 import { highlightMatches, displayTerms } from "../contracts/search";
 import type { World } from "../Reading";
-import { readerSearchResults } from "./reader-search-results";
-import { useReaderTheme } from "./reader-theme";
+import { readerSearchResults } from "@writing-system/core/reader/reader-search-results";
+import { useReaderTheme } from "@writing-system/core/reader/reader-theme";
 
 export function WorldPage({ world }: { world: World }) {
   const { theme, toggleTheme } = useReaderTheme();

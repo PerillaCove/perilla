@@ -7,38 +7,38 @@ import {
   type PointerEvent as ReactPointerEvent,
 } from "react";
 import type { Edition } from "../Reading";
-import { PublishedDiagrams } from "../features/writing/WritingDiagram";
-import { SidebarShell } from "../features/writing/SidebarShell";
+import { PublishedDiagrams } from "@writing-system/core/WritingDiagram";
+import { SidebarShell } from "@writing-system/core/SidebarShell";
 import {
   ConnectionPreview,
   useConnectionPreview,
-} from "../features/writing/connection-preview";
+} from "@writing-system/core/connection-preview";
 import {
   crossesWritings,
   isLocalEndpoint,
-} from "../features/writing/editor/connection-model";
-import type { GraphNode } from "../features/writing/editor/ConnectionGraph";
-import { ReaderGraph, ReaderGraphOverlay } from "./reader-graph";
-import { useGraphLayout } from "../features/writing/editor/connection-graph-layout";
-import { buildHeadingIndex } from "../features/writing/editor/heading-index";
+} from "@writing-system/core/editor/connection-model";
+import type { GraphNode } from "@writing-system/core/editor/ConnectionGraph";
+import { ReaderGraph, ReaderGraphOverlay } from "@writing-system/core/reader/reader-graph";
+import { useGraphLayout } from "@writing-system/core/editor/connection-graph-layout";
+import { buildHeadingIndex } from "@writing-system/core/editor/heading-index";
 import {
   connectionAtPath,
   connectionCountAt,
   connectionCountsByBlockId,
   type ConnectionRow,
-} from "../features/writing/editor/extract-connections";
-import { connectionTargetNodeId } from "../features/writing/editor/connection-graph-model";
-import { ConnectionsPopover } from "../features/writing/editor/components/ConnectionsPopover";
-import { OutlinePanel } from "../features/writing/editor/components/OutlinePanel";
-import { useActiveOutline } from "../features/writing/editor/use-active-outline";
-import { useDismissOnOutside } from "../features/writing/editor/use-dismiss-on-outside";
-import { useConnectionsPopover } from "../features/writing/editor/use-connections-popover";
-import { revealReaderDestination } from "./reader-reveal";
-import type { WritingConnection } from "../features/writing/editor/writing-types";
+} from "@writing-system/core/editor/extract-connections";
+import { connectionTargetNodeId } from "@writing-system/core/editor/connection-graph-model";
+import { ConnectionsPopover } from "@writing-system/core/editor/components/ConnectionsPopover";
+import { OutlinePanel } from "@writing-system/core/editor/components/OutlinePanel";
+import { useActiveOutline } from "@writing-system/core/editor/use-active-outline";
+import { useDismissOnOutside } from "@writing-system/core/editor/use-dismiss-on-outside";
+import { useConnectionsPopover } from "@writing-system/core/editor/use-connections-popover";
+import { revealReaderDestination } from "@writing-system/core/reader/reader-reveal";
+import type { WritingConnection } from "@writing-system/core/editor/writing-types";
 import {
   outgoingReferenceHref,
   outgoingReferenceIndex,
-} from "../features/writing/article-model";
+} from "@writing-system/core/article-model";
 import {
   FoldResizeHandle,
   PANEL_CONNECTED_DEFAULT_WIDTH,
@@ -49,32 +49,32 @@ import {
   openFoldSmoothly,
   useConnectionFoldHeight,
   useConnectionPanelWidth,
-} from "../features/writing/connections-panel";
-import { ThemeToggle } from "../features/writing/ThemeToggle";
+} from "@writing-system/core/connections-panel";
+import { ThemeToggle } from "@writing-system/core/ThemeToggle";
 import { LABELS } from "../features/writing/user-facing-labels";
 import { BrandMark } from "../features/writing/BrandMark";
 import {
   SIDEBAR_LABEL_CLASS,
   SidebarChrome,
-} from "../features/writing/sidebar-chrome";
-import { WritingArticle } from "../features/writing/WritingArticle";
-import { FindInNoteBar } from "../features/writing/editor/components/FindInNoteBar";
-import { useReaderFind } from "./reader-find";
-import { useReaderTheme } from "./reader-theme";
+} from "@writing-system/core/sidebar-chrome";
+import { WritingArticle } from "@writing-system/core/WritingArticle";
+import { FindInNoteBar } from "@writing-system/core/editor/components/FindInNoteBar";
+import { useReaderFind } from "@writing-system/core/reader/reader-find";
+import { useReaderTheme } from "@writing-system/core/reader/reader-theme";
 import {
   headingDestination,
   revealWritingPosition,
   type WritingDestination,
-} from "../features/writing/writing-position";
+} from "@writing-system/core/writing-position";
 import {
   sourceDestination,
   graphDestination,
-} from "../features/writing/editor/connection-navigation";
+} from "@writing-system/core/editor/connection-navigation";
 import {
   extractPublishedConnections,
   hydratePublishedIncomingConnections,
   publishedSourceAnchor,
-} from "../features/writing/published-connections";
+} from "@writing-system/core/published-connections";
 
 type ReadingLocation = { href: string; destination?: WritingDestination };
 

@@ -189,3 +189,8 @@ export const LABELS = {
   saveConflict: `This ${singular} changed elsewhere. Reload the latest version before saving again.`,
   switchBlocked: `Resolve the current save state before switching ${plural}.`,
 } as const;
+
+export const restorePanelLabels = (_alternate: boolean) => ({
+  title: LABELS.showConnections,
+  label: LABELS.connections,
+});

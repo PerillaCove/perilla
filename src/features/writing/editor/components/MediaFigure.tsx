@@ -1,13 +1,13 @@
 import { useContext, useRef, useState, type ReactNode } from "react";
-import { MediaUiContext, MediaEditingContext } from "../media-ui";
+import { MediaUiContext, MediaEditingContext } from "@writing-system/core/editor/media-ui";
 import { Resizable, ResizableProvider, ResizeHandle } from "@platejs/resizable";
 import type { TElement } from "platejs";
 import { useSelected, useFocused, type PlateElementProps } from "platejs/react";
 import { LABELS } from "../../user-facing-labels";
-import { useNodeEdits } from "../use-node-edits";
-import { useDismissOnOutside } from "../use-dismiss-on-outside";
-import { NodeTextField } from "./NodeTextField";
-import "../../glass-arrow-button.css";
+import { useNodeEdits } from "@writing-system/core/editor/use-node-edits";
+import { useDismissOnOutside } from "@writing-system/core/editor/use-dismiss-on-outside";
+import { NodeTextField } from "@writing-system/core/editor/components/NodeTextField";
+import "@writing-system/core/glass-arrow-button.css";
 
 const ImageResizeHandle = ({
   direction,

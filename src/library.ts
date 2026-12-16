@@ -3,9 +3,9 @@ import type { WritingEditorServices } from "./features/writing/editor/editor-ser
 import {
   fileMediaType,
   isAcceptedMediaType,
-} from "./features/writing/editor/media-rules";
+} from "@writing-system/core/editor/media-rules";
 import { checkDocument } from "./publication";
-import { extractPlainText } from "./features/writing/editor/writing-document";
+import { extractPlainText } from "@writing-system/core/editor/writing-document";
 
 export function createDraft(
   title = "",

@@ -1,11 +1,11 @@
 import type { Page } from "./publication";
-import type { DiagramImage } from "./features/writing/diagram";
+import type { DiagramImage } from "@writing-system/core/diagram";
 import type { PublishedIncomingConnection } from "./contracts";
-import { WritingArticle } from "./features/writing/WritingArticle";
-import { PublishedDiagrams } from "./features/writing/WritingDiagram";
-import { previewImageAssetId } from "./features/writing/preview-image";
-import { computeHeadingAnchors } from "./features/writing/article-model";
-import { extractPlainText } from "./features/writing/editor/writing-document";
+import { WritingArticle } from "@writing-system/core/WritingArticle";
+import { PublishedDiagrams } from "@writing-system/core/WritingDiagram";
+import { previewImageAssetId } from "@writing-system/core/preview-image";
+import { computeHeadingAnchors } from "@writing-system/core/article-model";
+import { extractPlainText } from "@writing-system/core/editor/writing-document";
 
 export function directoryEntry(page: Page, files: Record<string, string>) {
   const imageId = previewImageAssetId(page.value);

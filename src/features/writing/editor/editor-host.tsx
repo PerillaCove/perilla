@@ -1,10 +1,11 @@
 import { useState, useRef, type ReactElement, type ReactNode } from "react";
 import type { SlateEditor } from "platejs";
-import { slugFromTitle } from "../article-model";
-import { useDismissOnOutside } from "./use-dismiss-on-outside";
+import { slugFromTitle } from "@writing-system/core/article-model";
+import { useDismissOnOutside } from "@writing-system/core/editor/use-dismiss-on-outside";
+import type { WritingEditorServices } from "./editor-services";
 import type { Settings } from "../../../publisher";
 import type { PublicationRecord, WritingRecord } from "./writing-api";
-import type { AutosaveOutcome } from "./autosave";
+import type { AutosaveOutcome } from "@writing-system/core/editor/autosave";
 import { LABELS } from "../user-facing-labels";
 
 export type HostOptions = {
@@ -16,7 +17,10 @@ export type HostOptions = {
   ) => ReactNode;
 };
 export function useEditorHost(
-  options: HostOptions & { note: WritingRecord },
+  options: HostOptions & {
+    note: WritingRecord;
+    services: WritingEditorServices;
+  },
   getTitle: () => string,
   flush: () => Promise<AutosaveOutcome>,
   _markDirty: () => void,
@@ -184,7 +188,7 @@ export function useEditorHost(
     openPublishPanel,
     panelActive: false,
     panelLabel: LABELS.connections,
-    saveFields: {},
+    save: options.services.save,
     chooseEmbed: options.chooseEmbed ?? (() => null),
     overlay: null,
     panel: (

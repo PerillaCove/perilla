@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import type { EmbedElement } from "./editor/writing-types";
+import type { EmbedElement } from "@writing-system/core/editor/writing-types";
 
 export function CustomEmbed({
   node,

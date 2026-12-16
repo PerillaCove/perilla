@@ -5,17 +5,17 @@ import {
   computeHeadingAnchors,
   projectPublishedDocument,
   slugFromTitle,
-} from "./features/writing/article-model";
+} from "@writing-system/core/article-model";
 import { LABELS } from "./features/writing/user-facing-labels";
 import {
   normalizeWritingDocument,
   isRecord,
   WRITING_DOCUMENT_SCHEMA_VERSION,
-} from "./features/writing/editor/writing-document";
+} from "@writing-system/core/editor/writing-document";
 import {
   getEmbedDefinition,
   normalizeEmbedProps,
-} from "./features/writing/embed-registry";
+} from "@writing-system/core/embed-registry";
 
 // Refuse an incompatible draft before normalization can drop a block and autosave it.
 export function checkDocument(document: unknown) {

@@ -4,13 +4,13 @@ import type { Snapshot } from "./publisher";
 import type { PublishedIncomingConnection } from "./contracts";
 import { preparePublication } from "./publication";
 import { readFile } from "./library";
-import { fileMediaType } from "./features/writing/editor/media-rules";
+import { fileMediaType } from "@writing-system/core/editor/media-rules";
 import {
   extractPublishedConnections,
   snapshotOutgoingConnections,
-} from "./features/writing/published-connections";
+} from "@writing-system/core/published-connections";
 import { ReaderApp } from "./reader/ReaderApp";
-import { IslandCardContent } from "./features/writing/IslandCardContent";
+import { IslandCardContent } from "@writing-system/core/IslandCardContent";
 import {
   StaticArticle,
   directoryEntry,
@@ -86,7 +86,7 @@ async function prepare(
     const diagrams: Edition["diagrams"] = [];
     for (const block of page.value) {
       if (block.type !== "diagram") continue;
-      const { renderDiagram } = await import("./features/writing/diagram");
+      const { renderDiagram } = await import("@writing-system/core/diagram");
       diagrams.push([block.source, await renderDiagram(block.source)]);
     }
     return {
