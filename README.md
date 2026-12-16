@@ -4,43 +4,44 @@ Perilla is an open structure for writing and flowing ideas across any and all do
 
 A pure thought can become an island unto itself, far away from others, but still seamlessly linkable through the Perilla architecture. A single sentence, for instance, can be the bridge between a gastronomy island and a money one. Used by [PerillaCove](https://perillacove.com).
 
-## Local writing and shared rendering
+## The architecture
+
+### Connectedness
 
 ```mermaid
 flowchart TD
-  A["Perilla"] --> E["Shared editor"]
-  E <-->|In Perilla| L["Drafts and attachments in this browser"]
-  L --> S["Local search and connections"]
-  H["Separate publishing host"] --> E
-  H --> R["Shared article renderer"]
-  H --> P["Host-owned publishing, access and delivery"]
-```
-
-## One connection, two perspectives
-
-```mermaid
-flowchart TD
-  R["Reference"] -->|Follows the island| C
-  H["Hyperlink"] -->|Follows the URL| C
-  C["Passage in A<br/>↓<br/>Heading in B"]
+  R["Connection"] --> C["A<br/>↓<br/>B"]
   C -->|Authored in A| A["Outgoing from A"]
   C -->|Derived for B| B["Incoming to B"]
   style C fill:#edf3ef,stroke:#597364,color:#203c2d
 ```
 
-## Architecture of a separate publishing host
+### Composition
 
-### From draft to publication
+```mermaid
+flowchart TD
+  subgraph Core["Core"]
+    E["Editor"]
+    R["Article renderer"]
+  end
+  A["Perilla"] --> L["Local drafts, media<br/>and search"]
+  A --> E
+  C["PerillaCove"] --> E
+  C --> R
+  C --> P["Published world"]
+```
+
+## How [perillacove.com](https://perillacove.com) uses Perilla
+
+### Published islands, gated or free
 
 ```mermaid
 flowchart TD
   D["Private draft"] -->|Publish or republish| P["Published words<br/>and outgoing connections"]
   D -->|Keep editing| D
-  P -->|Free| F["Full island<br/>HTML and data"]
-  P -->|Gated| G["Public preview<br/>HTML and data"]
-  G -->|Server verifies access| B["Full text and<br/>protected media"]
-  G -->|Untick Gated| U["No purchase obligation<br/>No accepted pledge in force"]
-  U -->|Both required| S["Free<br/>Same publication<br/>Same URL"]
+  P -->|Free| F["Full Island"]
+  P -->|Gated| G["Public preview"]
+  G -->|With access| B["Full Gated Island"]
   style P fill:#edf1f7,stroke:#687c9a,color:#293b53
 ```
 
@@ -53,8 +54,8 @@ flowchart TD
   R --> M["Same article<br/>rendered in a hidden view"]
   M -->|Swap when ready| I["Interactive reader"]
   M -->|Startup failure| F["Original HTML"]
-  H -.->|In parallel| D["Island directory"]
-  H -.->|In parallel| C["Incoming connections<br/>and saved layout"]
+  H -.->|In parallel| D["Island Map"]
+  H -.->|In parallel| C["Incoming connections<br/>and graph positions"]
   D -.->|When available| I
   C -.->|When available| I
   style H fill:#edf1f7,stroke:#687c9a,color:#293b53
@@ -66,12 +67,12 @@ flowchart TD
 ```mermaid
 flowchart TD
   Old["Before<br/>D → A → B"] -->|Republish A| New["After<br/>D → A → C"]
-  New --> Page["A’s new HTML<br/>and reader data"]
+  New --> Page["A links to C<br/>in HTML and<br/>in the reader"]
   New --> Others["Updates on<br/>other islands"]
   Others -->|Former destination| B["Incoming to B<br/>Remove A → B"]
   Others -->|New destination| C["Incoming to C<br/>Add A → C"]
-  Others -->|Incoming to A| D["D → A<br/>Refresh D’s public layout"]
-  New --> A["A’s connections<br/>and the directory"]
+  Others -->|D still links to A| D["A keeps its saved<br/>position in D’s graph"]
+  New --> A["Update A in the<br/>island map"]
   Page & B & C & D & A --> Cache["Purge affected caches"]
   style Old fill:#f4f0e7,stroke:#9a825b,color:#403724
   style New fill:#edf3ef,stroke:#597364,color:#203c2d
@@ -82,8 +83,9 @@ flowchart TD
 ```mermaid
 flowchart TD
   O["Outgoing connections"] -->|To other islands| G["Island graph"]
-  L["Author’s saved layout"] -->|Without republishing| G
-  G -->|Rearrange| T["Temporary layout<br/>for this reader"]
+  E["Author moves nodes<br/>in the editor"] --> L["Saved positions"]
+  L -->|Without republishing| G
+  G -->|Reader rearranges| T["Temporary positions<br/>for this reader"]
   O --> M["Title and<br/>heading markers"]
   I["Incoming connections"] --> M
   M -->|Preview| P["Only what the reader<br/>can access"]
@@ -93,18 +95,19 @@ flowchart TD
   style M fill:#edf3ef,stroke:#597364,color:#203c2d
 ```
 
-### Harnessing the hash map
+### Search
 
 ```mermaid
 flowchart TD
-  E["Editor"] -->|Writing and heading IDs| W["Target writing<br/>and heading"]
-  P["Publisher"] -->|Destination| C["Incoming connections"]
-  R["Reader"] -->|Current or former slug| I["Published island"]
-  W -->|Reuse| D["Across references<br/>in one draft"]
-  C -->|Reuse| A["Across islands<br/>in one update"]
-  I -->|Reuse| L["Until a new<br/>directory loads"]
-  classDef lookup fill:#edf3ef,stroke:#597364,color:#203c2d
-  class W,C,I lookup
+  Q["Query"] --> E["Editor"]
+  Q --> R["Reader"]
+  E --> D["My islands<br/>including private drafts"]
+  D --> A["All results"]
+  R --> P["Public content"]
+  R -->|With access| G["Gated content"]
+  P & G --> M["Combined results"]
+  classDef results fill:#edf3ef,stroke:#597364,color:#203c2d
+  class A,M results
 ```
 
 ### Media ownership
@@ -117,7 +120,7 @@ flowchart LR
   S["Site"] -->|Owns| I
 ```
 
-### When a slug becomes available
+### When a URL slug becomes available
 
 ```mermaid
 flowchart TD
@@ -131,4 +134,20 @@ flowchart TD
   style P fill:#edf1f7,stroke:#687c9a,color:#293b53
   style R fill:#f4f0e7,stroke:#9a825b,color:#403724
   style U fill:#edf3ef,stroke:#597364,color:#203c2d
+```
+
+## Harnessing the hash map
+
+Inspired by [Elegant Software](https://perillacove.com/writing/elegant-software/?section=the-hash-map#the-hash-map).
+
+```mermaid
+flowchart TD
+  E["Editor"] -->|Island and heading IDs| W["Target island<br/>and heading"]
+  P["Publisher"] -->|Destination| C["Incoming connections"]
+  R["Reader"] -->|Current or former slug| I["Published island"]
+  W -->|Reuse| D["Across references<br/>in one draft"]
+  C -->|Reuse| A["Across islands<br/>in one update"]
+  I -->|Reuse| L["Until the island map<br/>is rebuilt"]
+  classDef lookup fill:#edf3ef,stroke:#597364,color:#203c2d
+  class W,C,I lookup
 ```
