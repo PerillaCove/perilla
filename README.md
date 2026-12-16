@@ -1,4 +1,4 @@
-# Perilla
+# Perilla 📝
 
 Perilla is a local writing app for connecting drafts, passages and headings into a coherent world.
 
