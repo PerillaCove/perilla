@@ -11,6 +11,16 @@ import {
   type WritingTargetGroup,
 } from "./WritingTargetPicker";
 
+const presentations = {
+  inline: ["link"],
+  caret: ["link", "excerpt"],
+  empty: ["link", "card", "excerpt"],
+  excerpt: ["excerpt"],
+  editCard: ["card", "excerpt"],
+  editExcerpt: ["excerpt", "card"],
+} as const;
+export type ConnectionDialogMode = keyof typeof presentations;
+
 const targetFor = (
   groups: WritingTargetGroup[],
   destination: ConnectionDestination | null,
@@ -29,8 +39,7 @@ const targetFor = (
 
 export const ConnectionDialog = ({
   groups,
-  standalone = false,
-  editingCard = false,
+  mode = "inline",
   initialDestination,
   initialText,
   maxHeight,
@@ -39,8 +48,7 @@ export const ConnectionDialog = ({
   onSubmit,
 }: {
   groups: WritingTargetGroup[];
-  standalone?: boolean;
-  editingCard?: boolean;
+  mode?: ConnectionDialogMode;
   initialDestination: ConnectionDestination | null;
   initialText: string;
   maxHeight?: number;
@@ -48,7 +56,16 @@ export const ConnectionDialog = ({
   onRemove?(): void;
   onSubmit(connection: ConnectionEdit): void;
 }) => {
-  const [card, setCard] = useState(editingCard);
+  const choices = presentations[mode];
+  const [presentation, setPresentation] = useState<(typeof choices)[number]>(
+    choices[0],
+  );
+  const excerpt = presentation === "excerpt";
+  const targets = excerpt
+    ? groups
+        .filter((group) => group.includeNote)
+        .map((group) => ({ ...group, includeNote: false }))
+    : groups;
   const [outsideWorld, setOutsideWorld] = useState(
     initialDestination?.kind === "external",
   );
@@ -159,23 +176,34 @@ export const ConnectionDialog = ({
         </div>
       ) : (
         <div className="flex min-h-0 flex-1 flex-col motion-safe:animate-note-enter">
-          {standalone && (
-            <label className="flex items-center gap-2 px-2 py-1 text-sm">
-              <input
-                type="checkbox"
-                checked={card}
-                onChange={(event) => setCard(event.target.checked)}
-              />
-              Show as card
-            </label>
+          {choices.length > 1 && (
+            <div
+              role="group"
+              aria-label="Insert as"
+              className="mb-2 flex shrink-0 gap-1 rounded-lg bg-nl-bg p-1"
+            >
+              {choices.map((choice) => (
+                <button
+                  key={choice}
+                  type="button"
+                  aria-pressed={presentation === choice}
+                  className={`flex-1 rounded-md py-1.5 text-xs font-medium capitalize transition focus-visible:ring-2 focus-visible:ring-nl-connection ${presentation === choice ? "bg-nl-connection-soft text-nl-connection-ink" : "text-nl-ink-2 hover:bg-nl-hover"}`}
+                  onMouseDown={(event) => event.preventDefault()}
+                  onClick={() => setPresentation(choice)}
+                >
+                  {choice}
+                </button>
+              ))}
+            </div>
           )}
           <WritingTargetPicker
-            groups={groups}
+            groups={targets}
+            headingsOnly={excerpt}
             onCancel={onCancel}
             onSelect={(target) =>
               onSubmit({
                 referenceId,
-                ...(card ? { card: true } : {}),
+                ...(presentation !== "link" ? { presentation } : {}),
                 targetNoteId: target.noteId,
                 targetBlockId: target.blockId,
                 text: text.trim() || target.text,
@@ -183,7 +211,7 @@ export const ConnectionDialog = ({
             }
             selected={selected}
           />
-          {internalDestination && !editingCard ? (
+          {internalDestination && presentation === "link" ? (
             <div className="mt-2 shrink-0">
               <input
                 aria-label={LABELS.connectText}
@@ -216,7 +244,7 @@ export const ConnectionDialog = ({
             >
               {LABELS.connectCancel}
             </button>
-            {internalDestination && !editingCard ? (
+            {internalDestination && presentation === "link" ? (
               <button
                 className="nl-primary-cta h-[30px] whitespace-nowrap rounded-[7px] px-3 text-[12.5px] font-semibold transition active:translate-y-px disabled:opacity-50"
                 disabled={!text.trim()}
@@ -228,7 +256,7 @@ export const ConnectionDialog = ({
             ) : null}
           </div>
           <div
-            hidden={editingCard || card}
+            hidden={presentation !== "link"}
             className="mt-1.5 shrink-0 border-t border-nl-line-soft pt-1"
           >
             <button

@@ -146,6 +146,7 @@ type WritingEditorProps = HostOptions & {
   initialValue: WritingValue;
   /** Targets for the whole directory, including unopened writings. */
   workspace: WorkspaceTarget[];
+  loadExcerpt?: ConnectionUi["loadExcerpt"];
   resolveIncomingConnections?: IncomingConnectionsResolver;
   /** Travel to a precise place in another note (flushes this one first). */
   onOpenNote(
@@ -276,6 +277,7 @@ export const WritingEditor = forwardRef<
     canUploadAudio = false,
     initialValue,
     workspace,
+    loadExcerpt,
     resolveIncomingConnections,
     publications,
     onOpenNote,
@@ -959,6 +961,7 @@ export const WritingEditor = forwardRef<
     const localIds = new Set(headings.map((heading) => heading.blockId));
     return {
       selfNoteId: note.id,
+      loadExcerpt,
       followCard,
       editCard,
       cardDetails: (target) => {
@@ -984,6 +987,7 @@ export const WritingEditor = forwardRef<
   }, [
     followCard,
     editCard,
+    loadExcerpt,
     previewImageFor,
     openConnections,
     headings,
@@ -1220,6 +1224,12 @@ export const WritingEditor = forwardRef<
   const insertStructure = (kind: WritingInsertKind, source = "") => {
     restoreMediaSelection();
     if (!editor.selection) editor.tf.select(editor.api.end([]));
+    if (kind === "excerpt") {
+      dismissInsertionMenu();
+      closeActions();
+      connectionController.openDialog(undefined, "excerpt");
+      return;
+    }
     if (kind === "math") insertEquationBlock(editor);
     if (kind === "table") {
       insertWritingBlock(
@@ -1773,7 +1783,10 @@ export const WritingEditor = forwardRef<
                                 reverse: true,
                                 unit: "character",
                               });
-                              connectionController.openDialog(undefined, true);
+                              connectionController.openDialog(
+                                undefined,
+                                "brackets",
+                              );
                             }
                           }
                         }}
@@ -1948,11 +1961,7 @@ export const WritingEditor = forwardRef<
           style={connectionController.position}
         >
           <ConnectionDialog
-            standalone={connectionController.standalone}
-            editingCard={
-              connectionController.draft.connection?.node.type ===
-              "connection_card"
-            }
+            mode={connectionController.draft.mode}
             groups={connectionController.targetGroups}
             initialDestination={connectionController.draft.destination}
             initialText={connectionController.draft.text}

@@ -1,11 +1,17 @@
 import { useState } from "react";
-import { LABELS } from "@perilla/host/user-facing-labels";
+import { LABELS, USER_NOUN } from "@perilla/host/user-facing-labels";
 import { InsertionChooser, InsertionChoice } from "./InsertionChooser";
 
 const choices = [
   ["math", LABELS.insertMath, "Write a LaTeX equation", "∑"],
   ["table", LABELS.insertTable, "Add an editable grid", "▦"],
   ["diagram", LABELS.insertDiagram, "Draw with Mermaid", "⇢"],
+  [
+    "excerpt",
+    "Excerpt",
+    `Include a section from another ${USER_NOUN.singular}`,
+    "“ ”",
+  ],
   [
     "markdown",
     LABELS.pasteMarkdown,

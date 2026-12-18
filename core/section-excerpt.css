@@ -1,0 +1,122 @@
+.writing .writing-excerpt {
+  margin: 1.5em 0;
+  border-inline-start: 2px solid
+    color-mix(in oklab, var(--nl-connection) 52%, var(--nl-line));
+  padding-inline-start: clamp(1rem, 3vw, 1.5rem);
+  overflow-wrap: anywhere;
+  text-align: start;
+}
+
+.writing-excerpt-credit,
+.writing-excerpt-actions,
+.writing-excerpt-toggle,
+.writing-excerpt-status {
+  font:
+    500 13px/1.5 "Instrument Sans",
+    system-ui,
+    sans-serif;
+  color: var(--nl-ink-2);
+}
+
+.writing-excerpt-header,
+.writing-excerpt-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25em 0.6em;
+}
+
+.writing-excerpt-actions button {
+  padding: 0.25em;
+  font-size: 12px;
+}
+
+.writing-excerpt-actions button:hover {
+  color: var(--nl-ink);
+}
+
+@media (hover: hover) {
+  .writing-excerpt:not(:hover, :focus-within) .writing-excerpt-actions {
+    opacity: 0;
+  }
+}
+
+.writing .writing-excerpt-credit :is(a, button),
+.writing .writing-excerpt-toggle {
+  color: var(--nl-connection-ink);
+  text-align: start;
+  cursor: pointer;
+}
+
+.writing .writing-excerpt-credit :is(a, button) {
+  text-decoration: underline dashed
+    color-mix(in oklab, var(--nl-connection) 70%, transparent) 1px;
+  text-underline-offset: 0.28em;
+}
+
+.writing .writing-excerpt-credit :is(a, button):hover,
+.writing .writing-excerpt-toggle:hover {
+  color: var(--nl-connection);
+}
+
+.writing-excerpt-title {
+  margin: 0.38em 0 0.26em;
+  font-size: 1.28em;
+  font-weight: var(--writing-title-weight, 500);
+  letter-spacing: -0.018em;
+  line-height: 1.22;
+}
+
+.writing-excerpt-subheading {
+  margin-block: 1.15em 0.25em;
+  font-size: 1.1em;
+  font-weight: 550;
+}
+
+.writing-excerpt-continuation {
+  display: grid;
+  grid-template-rows: 1fr;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.writing-excerpt-continuation[inert] {
+  grid-template-rows: 0fr;
+}
+
+.writing-excerpt-continuation > div {
+  min-height: 0;
+  overflow: clip;
+  display: flow-root;
+}
+
+.writing-excerpt-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55em;
+  padding-block: 0.6em;
+  margin-top: 0.25em;
+}
+
+.writing-excerpt-toggle::after {
+  content: "";
+  width: 0.46em;
+  height: 0.46em;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-0.1em) rotate(45deg);
+}
+
+.writing-excerpt-toggle[aria-expanded="true"]::after {
+  transform: translateY(0.1em) rotate(-135deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .writing-excerpt-continuation {
+    transition: grid-template-rows 320ms cubic-bezier(0.33, 1, 0.67, 1);
+  }
+
+  .writing-excerpt-toggle::after {
+    transition: transform 220ms ease-out;
+  }
+}

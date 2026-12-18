@@ -14,9 +14,22 @@ import type {
   HeadingElement,
 } from "./writing-types";
 
-export type ConnectionEdit =
-  | { url: string; text: string }
-  | (AuthoredConnectionReference & { text: string; card?: boolean });
+type InternalEdit = AuthoredConnectionReference & {
+  text: string;
+  presentation?: "card" | "excerpt";
+};
+export type ConnectionEdit = { url: string; text: string } | InternalEdit;
+
+const cardProperties = ({
+  referenceId,
+  targetNoteId,
+  targetBlockId,
+  presentation,
+}: InternalEdit) => ({
+  connections: [{ referenceId, targetNoteId, targetBlockId }],
+  presentation:
+    presentation === "excerpt" && targetBlockId ? "excerpt" : undefined,
+});
 
 const destinationKind = (edit: ConnectionEdit) =>
   "url" in edit ? "external" : "internal";
@@ -49,11 +62,7 @@ export const editConnectionAt = (
     [{ type?: string; children: EditorInline[] }, Path] | undefined;
   if (!entry) return;
   if (entry[0].type === "connection_card" && !("url" in edit)) {
-    const { referenceId, targetNoteId, targetBlockId } = edit;
-    editor.tf.setNodes(
-      { connections: [{ referenceId, targetNoteId, targetBlockId }] } as never,
-      { at: path },
-    );
+    editor.tf.setNodes(cardProperties(edit) as never, { at: path });
     return;
   }
   const currentKind =
@@ -169,14 +178,20 @@ export const insertConnection = (
   edit: ConnectionEdit,
 ) => {
   if (at) editor.tf.select(at as never);
-  if (!("url" in edit) && edit.card && editor.selection) {
-    if (!canInsertConnectionCard(editor)) return;
-    const { referenceId, targetNoteId, targetBlockId } = edit;
-    insertWritingBlock(editor, {
-      type: "connection_card",
-      connections: [{ referenceId, targetNoteId, targetBlockId }],
-      children: [{ text: "" }],
-    });
+  if (!("url" in edit) && edit.presentation) {
+    if (!editor.selection) return;
+    const excerpt = edit.presentation === "excerpt";
+    if (excerpt ? !edit.targetBlockId : !canInsertConnectionCard(editor))
+      return;
+    insertWritingBlock(
+      editor,
+      {
+        type: "connection_card",
+        ...cardProperties(edit),
+        children: [{ text: "" }],
+      },
+      { atBlockStart: excerpt },
+    );
     return;
   }
   if (editor.selection) editor.tf.deleteFragment();

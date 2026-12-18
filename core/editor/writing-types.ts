@@ -168,6 +168,7 @@ export type AudioElement = {
 
 export type ConnectionCardElement = {
   type: "connection_card";
+  presentation?: "excerpt";
   connections: [AuthoredConnectionReference];
   publicAnchor?: string;
   children: [{ text: "" }];

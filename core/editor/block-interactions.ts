@@ -35,7 +35,18 @@ export const BlockInteractionPlugin = createPlatePlugin({
 }).overrideEditor(({ editor, tf: { moveLine } }) => ({
   transforms: {
     moveLine(options) {
-      return leaveSelectedObject(editor, options.reverse) || moveLine(options);
+      if (leaveSelectedObject(editor, options.reverse)) return true;
+      const from = editor.selection?.focus.path[0];
+      const moved = moveLine(options);
+      // Plate knows which visual line leaves the table. Stop on its near
+      // side when that move would put the caret inside a read-only block.
+      if (
+        moved &&
+        from !== undefined &&
+        editor.children[from]?.type === "table"
+      )
+        leaveSelectedObject(editor, !options.reverse);
+      return moved;
     },
   },
 }));
