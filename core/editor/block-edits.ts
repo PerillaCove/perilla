@@ -23,7 +23,8 @@ export const selectBesideBlock = (
   if (reverse && editor.children[index]?.type === "cover") return;
   const neighbour = index + (reverse ? -1 : 1);
   const node = editor.children[neighbour];
-  if (node && !editor.api.isVoid(node)) {
+  // A cell is editable, but its text belongs inside the table.
+  if (node && node.type !== "table" && !editor.api.isVoid(node)) {
     const point = reverse
       ? editor.api.end([neighbour])
       : editor.api.start([neighbour]);
@@ -44,23 +45,27 @@ export const selectBesideBlock = (
 export const insertWritingBlock = (
   editor: SlateEditor,
   node: TElement | TElement[],
-  { continueWriting = true } = {},
+  { continueWriting = true, atBlockStart = false } = {},
 ) => {
   editor.tf.withNewBatch(() => {
     const entry =
       editor.selection && editor.api.isCollapsed()
         ? editor.api.above({ block: true })
         : undefined;
-    // Object blocks inserted from a cell belong beside the table.
     const table = editor.api.above({ match: { type: "table" } });
-    if (table) {
-      editor.tf.insertNodes(node, { at: [table[1][0] + 1], select: true });
-    } else if (
+    if (
+      !table &&
       entry?.[0].type === "p" &&
       !NodeApi.string(entry[0]) &&
       !entry[0].children.some((child) => editor.api.isInline(child))
     ) {
       editor.tf.replaceNodes(node, { at: entry[1], select: true });
+    } else if (atBlockStart && editor.selection) {
+      const index = editor.selection.anchor.path[0];
+      const at = editor.children[index]?.type === "cover" ? index + 1 : index;
+      editor.tf.insertNodes(node, { at: [at], select: true });
+    } else if (table) {
+      editor.tf.insertNodes(node, { at: [table[1][0] + 1], select: true });
     } else {
       editor.tf.insertNodes(node, {
         ...(Array.isArray(node)

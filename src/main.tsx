@@ -5,6 +5,7 @@ import {
   type WritingEditorHandle,
 } from "@perilla/core/editor/WritingEditor";
 import { buildWorkspaceNotes } from "@perilla/core/editor/workspace-headings";
+import { useStableHandler } from "@perilla/core/editor/use-stable-handler";
 import { extractIncomingConnections } from "@perilla/core/editor/extract-connections";
 import type {
   WritingArrival,
@@ -43,6 +44,9 @@ function Desk({ initial }: { initial: WritingRecord[] }) {
   const saved = useRef(notes);
   const switching = useRef(false);
   const workspace = useMemo(() => buildWorkspaceNotes(notes), [notes]);
+  const loadExcerpt = useStableHandler(
+    async (id: string) => workspace.find((note) => note.noteId === id) ?? null,
+  );
   const record = notes.find((note) => note.id === current);
   const active = workspace.find((note) => note.noteId === current);
   const host = useMemo(() => localServices(), [current]);
@@ -150,6 +154,7 @@ function Desk({ initial }: { initial: WritingRecord[] }) {
             note={record}
             initialValue={active.value}
             workspace={workspace}
+            loadExcerpt={loadExcerpt}
             publications={noPublications}
             arrival={arrival}
             resolveIncomingConnections={({ noteId, title, headings }) =>

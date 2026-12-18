@@ -1,4 +1,11 @@
 import { WritingDiagram } from "./WritingDiagram";
+import { ExcerptContinuation } from "./ExcerptContinuation";
+import {
+  excerptSection,
+  type ExcerptSource,
+  type LoadExcerpt,
+} from "./section-excerpt";
+import "./section-excerpt.css";
 /**
  * THE public article — the single React component that defines what a
  * published writing looks like. Rendered two ways from the same code:
@@ -110,6 +117,9 @@ export type EmbedRenderers = Partial<
 export type AssetUrlResolver = (assetId: string) => string | undefined;
 
 const ArticleAssets = createContext<AssetResolver | undefined>(undefined);
+const QuotedSource = createContext<
+  (ExcerptSource & { openingLength: number }) | null
+>(null);
 
 function useArticleAsset(
   id: string,
@@ -264,125 +274,148 @@ const InlineNodes = ({
    * reader can travel from a connection to the inline it derives from.
    */
   path: number[];
-}) => (
-  <>
-    {nodes.map((node, index) => {
-      if (isEditorText(node)) return renderText(node, index);
-      if (node.type === "break") return <br key={index} />;
-      if (node.type === "inline_equation") {
-        return <InlineEquation key={index} node={node} />;
-      }
-      const connectionPath = [...path, index];
-      const connectionPathValue = connectionPath.join(".");
-      const originAnchor = isConnectionOriginAnchor(node.publicAnchor)
-        ? node.publicAnchor
-        : connectionOriginAnchor(connectionPath);
-      if (node.type === "external_link") {
-        // A link to one of our own pages — anyone's, by URL alone — is marked
-        // so the reading stylesheet can dress it as the connection it is.
-        const page = writingPageFromUrl(node.url);
-        const offSite = !isSiteUrl(node.url);
-        return (
-          <a
-            href={node.url}
-            key={index}
-            {...(page
-              ? {
-                  "data-writing-link": page.slug,
-                  "data-connection-path": connectionPathValue,
-                  id: originAnchor ?? undefined,
+}) => {
+  const quote = useContext(QuotedSource);
+  return (
+    <>
+      {nodes.map((node, index) => {
+        if (isEditorText(node)) return renderText(node, index);
+        if (node.type === "break") return <br key={index} />;
+        if (node.type === "inline_equation") {
+          return <InlineEquation key={index} node={node} />;
+        }
+        const connectionPath = [...path, index];
+        const connectionPathValue = connectionPath.join(".");
+        const originAnchor = isConnectionOriginAnchor(node.publicAnchor)
+          ? node.publicAnchor
+          : connectionOriginAnchor(connectionPath);
+        if (node.type === "external_link") {
+          if (quote && !quote.slug)
+            return <span key={index}>{node.children.map(renderText)}</span>;
+          // A link to one of our own pages — anyone's, by URL alone — is marked
+          // so the reading stylesheet can dress it as the connection it is.
+          const page = writingPageFromUrl(node.url);
+          const offSite = !isSiteUrl(node.url);
+          return (
+            <a
+              href={node.url}
+              key={index}
+              {...(page && !quote
+                ? {
+                    "data-writing-link": page.slug,
+                    "data-connection-path": connectionPathValue,
+                    id: originAnchor ?? undefined,
+                  }
+                : {})}
+              target={offSite ? "_blank" : undefined}
+              rel={offSite ? "noopener noreferrer" : "noopener"}
+            >
+              {node.children.map(renderText)}
+            </a>
+          );
+        }
+        if (node.type === "internal_reference") {
+          const connection = authoredConnectionTargetsOf(node)[0];
+          if (!connection)
+            return <span key={index}>{node.children.map(renderText)}</span>;
+          const anchor =
+            connection.targetNoteId === sourceId && connection.targetBlockId
+              ? anchors.get(connection.targetBlockId)
+              : undefined;
+          // A quoted link belongs to the source. Its path and fragment must
+          // never identify a passage or graph edge in the surrounding island.
+          if (quote) {
+            const cross = crossReferences.resolve(connection);
+            const href =
+              anchor && quote.slug
+                ? `/writing/${quote.slug}/#${anchor}`
+                : cross
+                  ? outgoingReferenceHref(cross)
+                  : undefined;
+            return href ? (
+              <a href={href} key={index}>
+                {node.children.map(renderText)}
+              </a>
+            ) : (
+              <span key={index}>{node.children.map(renderText)}</span>
+            );
+          }
+          if (anchor) {
+            return (
+              <a
+                data-connection-path={connectionPathValue}
+                data-reference-id={connection.referenceId}
+                data-internal-reference=""
+                href={`#${anchor}`}
+                id={originAnchor ?? undefined}
+                key={index}
+                onClick={
+                  interactive
+                    ? (event) => {
+                        if (
+                          event.defaultPrevented ||
+                          event.button !== 0 ||
+                          event.metaKey ||
+                          event.ctrlKey ||
+                          event.shiftKey ||
+                          event.altKey
+                        )
+                          return;
+                        // Within this article, never getElementById: on a
+                        // published page the hidden static copy holds the
+                        // same ids and would swallow the scroll.
+                        event.preventDefault();
+                        const target = event.currentTarget
+                          .closest("article")
+                          ?.querySelector(`#${CSS.escape(anchor)}`);
+                        if (target) scrollToElement(target);
+                      }
+                    : undefined
                 }
-              : {})}
-            target={offSite ? "_blank" : undefined}
-            rel={offSite ? "noopener noreferrer" : "noopener"}
-          >
-            {node.children.map(renderText)}
-          </a>
-        );
-      }
-      if (node.type === "internal_reference") {
-        const connection = authoredConnectionTargetsOf(node)[0];
-        if (!connection)
+              >
+                {node.children.map(renderText)}
+              </a>
+            );
+          }
+          // A reference into another writing: linked when that writing is
+          // published (resolved at publish into crossReferences); otherwise
+          // the words stand alone — a private target never gets a dead link.
+          const cross = crossReferences.resolve(connection);
+          if (cross) {
+            return (
+              <a
+                data-connection-path={connectionPathValue}
+                data-cross-reference={cross.slug}
+                data-gated={cross.access === "locked" || undefined}
+                data-reference-id={connection.referenceId}
+                data-internal-reference=""
+                href={outgoingReferenceHref(cross)}
+                id={originAnchor ?? undefined}
+                key={index}
+                title={
+                  cross.headingText
+                    ? `${cross.noteTitle} — ${cross.headingText}`
+                    : cross.noteTitle
+                }
+              >
+                {cross.access === "locked" ? (
+                  <i
+                    className="fa-solid fa-lock"
+                    aria-label={LABELS.gated.title}
+                    style={{ fontSize: "0.65em", marginRight: "0.4em" }}
+                  />
+                ) : null}
+                {node.children.map(renderText)}
+              </a>
+            );
+          }
           return <span key={index}>{node.children.map(renderText)}</span>;
-        const anchor =
-          connection.targetNoteId === sourceId && connection.targetBlockId
-            ? anchors.get(connection.targetBlockId)
-            : undefined;
-        if (anchor) {
-          return (
-            <a
-              data-connection-path={connectionPathValue}
-              data-reference-id={connection.referenceId}
-              data-internal-reference=""
-              href={`#${anchor}`}
-              id={originAnchor ?? undefined}
-              key={index}
-              onClick={
-                interactive
-                  ? (event) => {
-                      if (
-                        event.defaultPrevented ||
-                        event.button !== 0 ||
-                        event.metaKey ||
-                        event.ctrlKey ||
-                        event.shiftKey ||
-                        event.altKey
-                      )
-                        return;
-                      // Within this article, never getElementById: on a
-                      // published page the hidden static copy holds the
-                      // same ids and would swallow the scroll.
-                      event.preventDefault();
-                      const target = event.currentTarget
-                        .closest("article")
-                        ?.querySelector(`#${CSS.escape(anchor)}`);
-                      if (target) scrollToElement(target);
-                    }
-                  : undefined
-              }
-            >
-              {node.children.map(renderText)}
-            </a>
-          );
         }
-        // A reference into another writing: linked when that writing is
-        // published (resolved at publish into crossReferences); otherwise
-        // the words stand alone — a private target never gets a dead link.
-        const cross = crossReferences.resolve(connection);
-        if (cross) {
-          return (
-            <a
-              data-connection-path={connectionPathValue}
-              data-cross-reference={cross.slug}
-              data-gated={cross.access === "locked" || undefined}
-              data-reference-id={connection.referenceId}
-              data-internal-reference=""
-              href={outgoingReferenceHref(cross)}
-              id={originAnchor ?? undefined}
-              key={index}
-              title={
-                cross.headingText
-                  ? `${cross.noteTitle} — ${cross.headingText}`
-                  : cross.noteTitle
-              }
-            >
-              {cross.access === "locked" ? (
-                <i
-                  className="fa-solid fa-lock"
-                  aria-label={LABELS.gated.title}
-                  style={{ fontSize: "0.65em", marginRight: "0.4em" }}
-                />
-              ) : null}
-              {node.children.map(renderText)}
-            </a>
-          );
-        }
-        return <span key={index}>{node.children.map(renderText)}</span>;
-      }
-      return null;
-    })}
-  </>
-);
+        return null;
+      })}
+    </>
+  );
+};
 
 const HeadingBlock = ({
   node,
@@ -742,7 +775,88 @@ const EmbedBlock = ({
   );
 };
 
+export function SectionExcerpt({
+  sourceId,
+  blockId,
+  heading,
+  credit,
+  actions,
+  load,
+  writings,
+  resolveAsset,
+  resolveAudio,
+}: {
+  sourceId: string;
+  blockId: string;
+  heading: string;
+  credit: ReactNode;
+  actions?: ReactNode;
+  load?: LoadExcerpt;
+  writings?: PublishedWritingDirectoryEntry[];
+  resolveAsset?: AssetResolver;
+  resolveAudio?: AudioPlayerProps["resolveSource"];
+}) {
+  const { ref, arrived } = useMediaArrival<HTMLQuoteElement>();
+  const [source, setSource] = useState<ExcerptSource | null>();
+  useEffect(() => {
+    if (!load || !arrived) return;
+    const controller = new AbortController();
+    const { signal } = controller;
+    void load(sourceId, signal)
+      .catch(() => null)
+      .then((result) => {
+        if (!signal.aborted) setSource(result);
+      });
+    return () => controller.abort();
+  }, [arrived, load, sourceId]);
+  const section = useMemo(
+    () => source && excerptSection(source.value, blockId),
+    [source, blockId],
+  );
+  const fold =
+    section && section.body.length > Math.max(2, section.openingLength);
+  const value = useMemo(
+    () => section && [section.heading, ...section.body],
+    [section],
+  );
+  return (
+    <blockquote className="writing-excerpt" ref={ref}>
+      <div className="writing-excerpt-header">
+        <div className="writing-excerpt-credit">From {credit}</div>
+        {actions}
+      </div>
+      {source && value && section?.body.length ? (
+        <QuotedSource.Provider
+          value={{
+            ...source,
+            openingLength: fold ? section.openingLength : section.body.length,
+          }}
+        >
+          <WritingArticle
+            {...source}
+            writings={writings}
+            value={value}
+            interactive
+            resolveAsset={resolveAsset}
+            resolveAudio={resolveAudio}
+          />
+        </QuotedSource.Provider>
+      ) : (
+        <>
+          <div className="writing-excerpt-title">{heading}</div>
+          {load && source !== undefined && (
+            <div className="writing-excerpt-status" role="status">
+              {section ? "This section is empty." : "Excerpt unavailable."}
+            </div>
+          )}
+        </>
+      )}
+    </blockquote>
+  );
+}
+
 export const WritingArticle = ({
+  loadExcerpt,
   writings,
   title,
   value,
@@ -764,6 +878,7 @@ export const WritingArticle = ({
    */
   title: string;
   value: WritingValue;
+  loadExcerpt?: LoadExcerpt;
   writings?: PublishedWritingDirectoryEntry[];
   /** Publish-time resolutions for references into other writings. */
   crossReferences?: ResolvedOutgoingReference[];
@@ -788,9 +903,11 @@ export const WritingArticle = ({
   /** The published identity that makes each body heading copyable. */
   slug?: string;
 }) => {
+  const quote = useContext(QuotedSource);
+  const fullValue = quote?.value ?? value;
   const anchors = useMemo(
-    () => anchorsByBlockId(computeHeadingAnchors(value, title)),
-    [value, title],
+    () => anchorsByBlockId(computeHeadingAnchors(fullValue, title)),
+    [fullValue, title],
   );
   const localCardTargets = useMemo(() => {
     const self = source?.id ?? slug;
@@ -802,9 +919,9 @@ export const WritingArticle = ({
       )
     )
       return;
-    const fallback = previewImageAssetId(value);
+    const fallback = previewImageAssetId(fullValue);
     return new Map(
-      computeHeadingPreviewAnchors(value, title).map((heading) => [
+      computeHeadingPreviewAnchors(fullValue, title).map((heading) => [
         heading.blockId,
         {
           heading,
@@ -812,7 +929,7 @@ export const WritingArticle = ({
         },
       ]),
     );
-  }, [value, title, source?.id, slug]);
+  }, [value, fullValue, title, source?.id, slug]);
   const referenceIndex = useMemo(
     () =>
       outgoingReferenceIndex(
@@ -828,8 +945,8 @@ export const WritingArticle = ({
   const hasLeadCover = value[0]?.type === "cover";
   const body = hasLeadCover ? value.slice(1) : value;
   const audioIndex = useMemo(
-    () => audioAnchors(value, Boolean(title.trim())),
-    [value, title],
+    () => (quote ? new Map() : audioAnchors(value, Boolean(title.trim()))),
+    [value, title, quote],
   );
   const titleAnchor = titleAnchorId(title);
 
@@ -847,7 +964,59 @@ export const WritingArticle = ({
               ? localCardTargets?.get(target.targetBlockId)
               : undefined;
           const cross = referenceIndex.resolve(target);
+          if (quote) {
+            // Quoting never follows a second excerpt, even in a cycle.
+            if (cross)
+              return (
+                <a key={index} href={outgoingReferenceHref(cross)}>
+                  {cross.headingText ?? cross.noteTitle}
+                </a>
+              );
+            if (local)
+              return (
+                <a
+                  key={index}
+                  href={`/writing/${slug}/#${local.heading.anchor}`}
+                >
+                  {local.heading.text}
+                </a>
+              );
+            return null;
+          }
           if (!local && !cross) return null;
+          if (
+            node.presentation === "excerpt" &&
+            cross?.access === "readable" &&
+            cross.blockId
+          ) {
+            return (
+              <SectionExcerpt
+                key={JSON.stringify([
+                  target.referenceId,
+                  cross.slug,
+                  cross.blockId,
+                ])}
+                sourceId={cross.slug}
+                blockId={cross.blockId}
+                heading={cross.headingText ?? ""}
+                load={interactive ? loadExcerpt : undefined}
+                writings={writings}
+                credit={
+                  <a
+                    data-connection-path={documentIndex}
+                    data-reference-id={target.referenceId}
+                    id={
+                      node.publicAnchor ??
+                      connectionOriginAnchor([documentIndex])!
+                    }
+                    href={outgoingReferenceHref(cross)}
+                  >
+                    {cross.noteTitle} <span aria-hidden="true">↗</span>
+                  </a>
+                }
+              />
+            );
+          }
           return (
             <a
               key={index}
@@ -898,6 +1067,26 @@ export const WritingArticle = ({
         case "h4":
         case "h5":
         case "h6":
+          if (quote)
+            return (
+              <div
+                className={
+                  documentIndex === 0
+                    ? "writing-excerpt-title"
+                    : "writing-excerpt-subheading"
+                }
+                key={index}
+              >
+                <InlineNodes
+                  anchors={anchors}
+                  sourceId={slug}
+                  crossReferences={referenceIndex}
+                  interactive={interactive}
+                  nodes={node.children}
+                  path={[documentIndex]}
+                />
+              </div>
+            );
           return (
             <HeadingBlock
               audioTrigger={
@@ -1048,9 +1237,26 @@ export const WritingArticle = ({
     }
   };
 
-  const bodyBlocks = body.map((node, index) =>
-    renderBlock(node, index + 1, hasLeadCover ? index + 1 : index),
-  );
+  const renderBodyBlock = (node: EditorElement, index: number) =>
+    renderBlock(node, index + 1, hasLeadCover ? index + 1 : index);
+  if (quote) {
+    const start = 1 + quote.openingLength;
+    return (
+      <ArticleAssets.Provider value={resolveAsset}>
+        {body.slice(0, start).map(renderBodyBlock)}
+        {start < body.length && (
+          <ExcerptContinuation>
+            {() =>
+              body
+                .slice(start)
+                .map((node, i) => renderBodyBlock(node, start + i))
+            }
+          </ExcerptContinuation>
+        )}
+      </ArticleAssets.Provider>
+    );
+  }
+  const bodyBlocks = body.map(renderBodyBlock);
   const openingPlayer =
     audioIndex.get(body[0]?.id ?? body[0]) === TITLE_AUDIO
       ? bodyBlocks.shift()

@@ -507,6 +507,9 @@ const normalizeBlock = (
     return target
       ? {
           type: "connection_card",
+          ...(node.presentation === "excerpt" && target.targetBlockId
+            ? { presentation: "excerpt" as const }
+            : {}),
           connections: [target],
           ...(isConnectionOriginAnchor(node.publicAnchor)
             ? { publicAnchor: node.publicAnchor }

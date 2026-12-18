@@ -22,6 +22,9 @@ import {
 import { insertBreakElement } from "./break-edits";
 import { LABELS } from "@perilla/host/user-facing-labels";
 import { IslandCardContent } from "../IslandCardContent";
+import { SectionExcerpt } from "../WritingArticle";
+import type { LoadExcerpt } from "../section-excerpt";
+import { MediaUiContext } from "./media-ui";
 import { useAssetUrl } from "./use-asset-url";
 import { useMediaArrival } from "../use-media-arrival";
 import type { AuthoredConnectionReference } from "./writing-types";
@@ -278,6 +281,7 @@ const ExternalLinkElement = (props: PlateElementProps) => {
  * which is exactly right for a surface with no workspace.
  */
 export type ConnectionUi = {
+  loadExcerpt?: LoadExcerpt;
   cardDetails?(target: AuthoredConnectionReference): {
     title: string;
     assetId: string | null;
@@ -307,11 +311,65 @@ export const ConnectionUiContext = createContext<ConnectionUi>({
 
 function ConnectionCard({ element, attributes, children }: PlateElementProps) {
   const ui = useContext(ConnectionUiContext);
+  const media = useContext(MediaUiContext);
   const { remove } = useNodeEdits(element);
   const target = authoredConnectionTargetsOf(element)[0];
-  const details = target && ui.cardDetails?.(target);
+  const excerpt = element.presentation === "excerpt" && target?.targetBlockId;
+  const source =
+    excerpt &&
+    ui.resolveTarget(target.targetNoteId, excerpt, target.referenceId);
+  const details = target && !excerpt ? ui.cardDetails?.(target) : undefined;
   const { ref, arrived } = useMediaArrival<HTMLDivElement>(false);
   const image = useAssetUrl(details?.assetId ?? "", undefined, arrived);
+  const actions = (
+    <div
+      className={
+        excerpt ? "writing-excerpt-actions" : "flex justify-end gap-3 text-xs"
+      }
+    >
+      <button
+        type="button"
+        onClick={(event) => ui.editCard?.(element, event.currentTarget)}
+      >
+        Edit
+      </button>
+      <button type="button" onClick={remove}>
+        Remove
+      </button>
+    </div>
+  );
+  if (excerpt)
+    return (
+      <div {...attributes}>
+        <div contentEditable={false}>
+          {source ? (
+            <SectionExcerpt
+              key={JSON.stringify([target.targetNoteId, excerpt])}
+              sourceId={target.targetNoteId}
+              blockId={excerpt}
+              heading={source.text}
+              load={ui.loadExcerpt}
+              resolveAsset={media.resolveAsset}
+              resolveAudio={media.resolveAudio}
+              actions={actions}
+              credit={
+                <button type="button" onClick={() => ui.followCard?.(element)}>
+                  {source.noteTitle} <span aria-hidden="true">↗</span>
+                </button>
+              }
+            />
+          ) : (
+            <div className="writing-excerpt writing-excerpt-header">
+              <span className="writing-excerpt-status">
+                Excerpt unavailable.
+              </span>
+              {actions}
+            </div>
+          )}
+        </div>
+        {children}
+      </div>
+    );
   return (
     <div {...attributes}>
       <div ref={ref} contentEditable={false}>
@@ -325,17 +383,7 @@ function ConnectionCard({ element, attributes, children }: PlateElementProps) {
             image={{ src: image.url || undefined, onError: image.invalidate }}
           />
         </button>
-        <div className="flex justify-end gap-3 text-xs">
-          <button
-            type="button"
-            onClick={(event) => ui.editCard?.(element, event.currentTarget)}
-          >
-            Edit
-          </button>
-          <button type="button" onClick={remove}>
-            Remove
-          </button>
-        </div>
+        {actions}
       </div>
       {children}
     </div>

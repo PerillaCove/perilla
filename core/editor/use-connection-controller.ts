@@ -11,6 +11,7 @@ import type { TRange } from "platejs";
 import type { PlateEditor } from "platejs/react";
 import { LABELS } from "@perilla/host/user-facing-labels";
 import type { WritingTargetGroup } from "./components/WritingTargetPicker";
+import type { ConnectionDialogMode } from "./components/ConnectionDialog";
 import { connectionPointerCanHover } from "./connection-pointer";
 import {
   addHeadingConnection,
@@ -45,6 +46,7 @@ import type {
 import type { WorkspaceTarget } from "./workspace-headings";
 
 type ConnectionDraft = {
+  mode: ConnectionDialogMode;
   destination: ConnectionDestination | null;
   text: string;
   connection: EditableConnection | null;
@@ -176,9 +178,9 @@ export const useConnectionController = ({
   markDirty(): void;
   hideSelectionToolbar(): void;
 }) => {
-  const [standalone, setStandalone] = useState(false);
   const [open, setOpen] = useState(false);
   const [draft, setDraft] = useState<ConnectionDraft>({
+    mode: "inline",
     destination: null,
     text: "",
     connection: null,
@@ -233,14 +235,16 @@ export const useConnectionController = ({
       connection?: EditableConnection;
       anchor: ConnectionDialogAnchor;
     },
-    bracketShortcut = false,
+    intent: "connect" | "brackets" | "excerpt" = "connect",
   ) => {
     const existing =
-      handed?.connection ??
-      editableConnectionAtPath(
-        editor.children as WritingValue,
-        editor.selection?.anchor.path,
-      );
+      intent === "excerpt"
+        ? null
+        : (handed?.connection ??
+          editableConnectionAtPath(
+            editor.children as WritingValue,
+            editor.selection?.anchor.path,
+          ));
     if (existing) {
       const at = currentConnectionPath(editor, existing) ?? existing.path;
       savedSelectionRef.current = editor.api.range(at) as TRange;
@@ -263,7 +267,6 @@ export const useConnectionController = ({
       isHeadingType(valueRef.current[selectedBlockIndex]?.type)
         ? [selectedBlockIndex]
         : null;
-    setStandalone(bracketShortcut && canInsertConnectionCard(editor));
     dialogAnchorRef.current = handed?.anchor ?? caretRect();
     setPosition(
       caretPopoverPlacement(
@@ -275,12 +278,26 @@ export const useConnectionController = ({
     setDraft(
       existing
         ? {
+            mode:
+              existing.node.type !== "connection_card"
+                ? "inline"
+                : existing.node.presentation === "excerpt"
+                  ? "editExcerpt"
+                  : "editCard",
             destination: existing.destination,
             text: existing.text,
             connection: existing,
             headingPath: null,
           }
         : {
+            mode:
+              intent === "excerpt"
+                ? "excerpt"
+                : intent === "brackets" && canInsertConnectionCard(editor)
+                  ? "empty"
+                  : editor.api.isCollapsed()
+                    ? "caret"
+                    : "inline",
             destination: null,
             text: selected,
             connection: null,
@@ -300,7 +317,7 @@ export const useConnectionController = ({
   const apply = (edit: ConnectionEdit) => {
     if (draft.connection) {
       editConnection(editor, draft.connection, edit);
-    } else if (draft.headingPath && !("url" in edit)) {
+    } else if (draft.headingPath && !("url" in edit) && !edit.presentation) {
       addHeadingConnection(editor, draft.headingPath, {
         referenceId: edit.referenceId,
         targetNoteId: edit.targetNoteId,
@@ -416,7 +433,6 @@ export const useConnectionController = ({
 
   return {
     open,
-    standalone,
     draft,
     position,
     panelRef,

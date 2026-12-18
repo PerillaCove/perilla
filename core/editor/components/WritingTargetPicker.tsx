@@ -1,6 +1,6 @@
 import { SearchPicker } from "./SearchPicker";
 import type { WorkspaceHeading } from "../workspace-headings";
-import { LABELS } from "@perilla/host/user-facing-labels";
+import { LABELS, USER_NOUN } from "@perilla/host/user-facing-labels";
 
 export type WritingTargetGroup = {
   noteId: string;
@@ -63,11 +63,13 @@ export const filterWritingTargetGroups = (
 
 export const WritingTargetPicker = ({
   groups,
+  headingsOnly,
   selected,
   onSelect,
   onCancel,
 }: {
   groups: WritingTargetGroup[];
+  headingsOnly?: boolean;
   selected: { noteId: string; blockId: string | null } | null;
   onSelect(target: WritingTarget): void;
   onCancel?(): void;
@@ -75,8 +77,12 @@ export const WritingTargetPicker = ({
   return (
     <SearchPicker
       tone="connection"
-      label={LABELS.connectTargetPlaceholder}
-      empty={LABELS.connectNoTargets}
+      label={
+        headingsOnly
+          ? `Find a heading in another ${USER_NOUN.singular}`
+          : LABELS.connectTargetPlaceholder
+      }
+      empty={headingsOnly ? LABELS.noHeadings : LABELS.connectNoTargets}
       onSelect={onSelect}
       onCancel={onCancel}
       groups={filterWritingTargetGroups(groups, "").map((group) => ({

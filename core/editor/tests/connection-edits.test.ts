@@ -293,7 +293,7 @@ it("inserts a standalone card and leaves a writing caret after it", () => {
       targetNoteId: "garden",
       targetBlockId: null,
       text: "Garden",
-      card: true,
+      presentation: "card",
     },
   );
   expect(editor.children[0]).toMatchObject({
@@ -312,7 +312,7 @@ it("inserts a standalone card and leaves a writing caret after it", () => {
     targetNoteId: "new-garden",
     targetBlockId: "soil",
     text: "Soil",
-    card: true,
+    presentation: "card",
   });
   expect(editor.children[0]).toMatchObject({
     type: "connection_card",
