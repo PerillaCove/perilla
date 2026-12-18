@@ -91,10 +91,11 @@ try {
   await page.reload();
   await title.waitFor();
   await select("Local draft");
-  await page
-    .locator("[data-slate-editor]")
-    .getByText("A string that must stay private.", { exact: true })
-    .waitFor();
+  const editor = page.locator("[data-slate-editor]");
+  const prose = editor.getByText("A string that must stay private.", {
+    exact: true,
+  });
+  await prose.waitFor();
 
   const restored = await page
     .locator('img[src^="blob:"]')
@@ -105,6 +106,23 @@ try {
       return Array.from(new Uint8Array(await response.arrayBuffer()));
     });
   assert.deepEqual(Buffer.from(restored), cover);
+
+  await prose.click();
+  await page.keyboard.type("[[");
+  const dialog = page.getByRole("dialog", { name: "Connect", exact: true });
+  await dialog.getByRole("button", { name: /^excerpt$/i }).click();
+  const island = dialog.getByRole("group", { name: "The blue hour" });
+  const heading = island.getByRole("option", { name: /On the shore$/ });
+  await heading.waitFor();
+  assert.equal(
+    await island.getByRole("option", { name: /The blue hour$/ }).count(),
+    0,
+    "An excerpt must point to a heading",
+  );
+  await heading.click();
+  await editor.getByText(/A thin wavering line/).waitFor();
+  await prose.waitFor();
+
   await page.keyboard.press("Control+f");
   await page.getByLabel("Find in this island").fill("private");
   await page.keyboard.press("Escape");

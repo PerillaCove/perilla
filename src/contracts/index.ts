@@ -8,7 +8,7 @@ export type AuthoredConnectionReference = {
   targetBlockId: string | null;
 };
 export type OutgoingReferenceLookup = AuthoredConnectionReference & {
-  includePreview?: true;
+  presentation?: "card" | "excerpt";
 };
 export type ResolvedOutgoingReference = {
   referenceId?: string;

@@ -84,12 +84,21 @@ export const outgoingReferenceIndex = (
   return {
     byTarget,
     byReferenceId,
-    resolve: (reference: AuthoredConnectionReference) =>
-      scope === "private"
-        ? byReferenceId.get(reference.referenceId)
-        : (byTarget.get(
-            targetKey(reference.targetNoteId, reference.targetBlockId),
-          ) ?? lockedByWriting.get(reference.targetNoteId)),
+    resolve: (reference: AuthoredConnectionReference) => {
+      const occurrence = byReferenceId.get(reference.referenceId);
+      if (scope === "private") return occurrence;
+      const target =
+        byTarget.get(
+          targetKey(reference.targetNoteId, reference.targetBlockId),
+        ) ?? lockedByWriting.get(reference.targetNoteId);
+      // A link and an excerpt can carry different metadata for the same destination.
+      return occurrence &&
+        occurrence.slug === target?.slug &&
+        occurrence.blockId === target.blockId &&
+        occurrence.access === target.access
+        ? occurrence
+        : target;
+    },
   };
 };
 export type OutgoingReferenceIndex = ReturnType<typeof outgoingReferenceIndex>;
@@ -115,9 +124,10 @@ export const collectOutgoingCrossWritingReferences = (
     const key = `${connection.targetNoteId}:${connection.referenceId}`;
     if (seen.has(key)) return;
     seen.add(key);
+    const block = value[occurrence.referencePath[0]];
     references.push({
-      ...(value[occurrence.referencePath[0]]?.type === "connection_card"
-        ? { includePreview: true }
+      ...(block?.type === "connection_card"
+        ? { presentation: block.presentation ?? "card" }
         : {}),
       referenceId: connection.referenceId,
       targetNoteId: connection.targetNoteId,
