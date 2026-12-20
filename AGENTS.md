@@ -15,3 +15,8 @@ For a behavior change, first demonstrate the failure with a focused test.
 Prefer observable writing, reading and data integrity checks. Review appearance
 by eye. Run the relevant checks in CONTRIBUTING.md before handing off work.
 Keep the README focused on architecture and put setup guidance in CONTRIBUTING.md.
+
+When Perilla is a submodule in the PerillaCove workspace, read the parent
+workspace’s `AGENTS.md` before merging. Follow its on-demand sync instructions
+to carry the merged Perilla commit into the web app. Skip this step in
+standalone checkouts.
