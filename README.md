@@ -71,7 +71,7 @@ flowchart TD
   New --> Others["Updates on<br/>other islands"]
   Others -->|Former destination| B["Incoming to B<br/>Remove A → B"]
   Others -->|New destination| C["Incoming to C<br/>Add A → C"]
-  Others -->|D still links to A| D["A keeps its saved<br/>position in D’s graph"]
+  Others -->|Without republishing D| D["D’s link shows<br/>whether A is<br/>free or gated.<br/>A stays in place<br/>in D’s graph."]
   New --> A["Update A in the<br/>island map"]
   Page & B & C & D & A --> Cache["Purge affected caches"]
   style Old fill:#f4f0e7,stroke:#9a825b,color:#403724
